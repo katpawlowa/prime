@@ -56,9 +56,9 @@ function homeP(plan){
  const list=foods.filter(x=>x.meal===m.key);
  return `<button class="mealp" onclick="pickP('${m.key}')">${icoP(({breakfast:'sun',lunch:'food',dinner:'moon'})[m.key]||'cup')}${m.label.slice(m.label.indexOf(' ')+1)}<small>${list.length?(count?sumP(list,'kcal')+' ккал':'Записано'):''}</small><i>${icoP('add')}</i></button>`}).join('');
  elP('homeView').innerHTML=`
- <div class="flexp"><div><div class="cap">ПРАЙМ · ${now.toLocaleDateString('ru',{day:'numeric',month:'long'}).toUpperCase()}</div><h2 id="helloP"></h2></div><button class="roundp" aria-label="Сменить профиль" onclick="openAccountsModal()">${icoP('user')}</button></div>
+ <div class="flexp"><div><div class="cap"><svg class="sealP" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"><ellipse cx="16" cy="16" rx="8" ry="15" transform="rotate(40 16 16)"/><ellipse cx="16" cy="16" rx="8" ry="15" transform="rotate(-40 16 16)"/><path d="M16 1V31"/></svg>ПРАЙМ <span>· ${now.toLocaleDateString('ru',{day:'numeric',month:'long'}).toUpperCase()}</span></div><h2 id="helloP"></h2></div><button class="roundp" aria-label="Сменить профиль" onclick="openAccountsModal()">${icoP('user')}</button></div>
  <div class="weekp">${weekly}</div>
- ${count?`<section class="panelp"><div class="flexp" style="margin-bottom:13px"><h3>Калории</h3><small>${total>plan.kcal?'Сверх цели':'Осталось'} ${Math.abs(plan.kcal-total)} ккал</small></div>
+ ${count?`<section class="panelp"><svg class="silkP" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:16},(_,i)=>`<path d="M-5 ${20+i*4} C100 ${150-i*3} 270 ${-40+i*8} 405 ${80-i*4}"/>`).join('')}</svg><div class="flexp" style="margin-bottom:13px"><h3>Калории</h3><small>${total>plan.kcal?'Сверх цели':'Осталось'} ${Math.abs(plan.kcal-total)} ккал</small></div>
  <div class="flexp"><div class="gaugep"><svg viewBox="0 0 120 120" fill="none" stroke-width="9"><circle cx="60" cy="60" r="54" stroke="var(--border)"/><circle cx="60" cy="60" r="54" pathLength="100" stroke="var(--primary)" stroke-linecap="round" stroke-dasharray="${ratio(total,plan.kcal)} 100"/></svg><strong>${total}</strong><small>из ${plan.kcal} ккал</small></div><div class="macrosp">${stats}<small>БЖУ в граммах</small></div></div></section>`:''}
  <div class="pairp"><button class="panelp" onclick="goP('analytics')"><div class="flexp">${icoP('weight')} Вес ›</div><strong id="weightP"></strong><small>Мой прогресс</small></button>
  <button class="panelp" onclick="drinkP()"><div class="flexp">${icoP('water')} Вода ＋</div><strong>${Number(log.water)} / ${Number(p.waterGoal)}</strong><small>Стаканов сегодня</small></button></div>
@@ -124,6 +124,12 @@ function historyP(){
 }
 function setupExtrasP(){
  setupStepsP();
+ document.querySelectorAll(".theme-pill").forEach(b=>b.style.setProperty("--swatch",b.style.backgroundColor));
+ for(const [id,title] of Object.entries({meals:'Питание',profile:'Профиль',analytics:'Прогресс',roadmap:'Спорт',advent:'Адвент'})){
+  const heading=document.createElement('h2');
+  heading.className='pageTitleP';heading.textContent=title;
+  elP('tab-'+id).prepend(heading);
+ }
  elP('profileThemeGrid').insertAdjacentHTML('afterend','<label><input id="nightP" type="checkbox" style="width:20px;height:20px" onchange="state.profile.autoNight=this.checked;renderAll()"> Тёмная тема вместе с системой</label>');
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTheme(state.theme));
  let point;
@@ -138,12 +144,12 @@ function setupExtrasP(){
 
  document.querySelectorAll('.theme-grid').forEach(g=>{
   for(const [k,name,color] of [['peach','Персик','#ba5732'],['coffee','Кофе','#88634b']]){
-   const b=document.createElement('button');b.textContent=name;b.dataset.t=k;b.className='theme-pill';b.style.background=color;b.onclick=()=>setTheme(k);g.append(b)
+   const b=document.createElement('button');b.textContent=name;b.dataset.t=k;b.className='theme-pill';b.style.background=color;b.style.setProperty("--swatch",color);b.onclick=()=>setTheme(k);g.append(b)
   }
  });
  elP('weightChart').insertAdjacentHTML('beforebegin','<select id="periodP" aria-label="Период графика" onchange="renderWeightChart()"><option value="0">Всё время</option><option value="7">7 дней</option><option value="30">30 дней</option><option value="365">Год</option></select>');
  elP('photoDiaryGrid').before(Object.assign(document.createElement('button'),{className:'btn-soft',textContent:'Сравнить фотографии',onclick:compareP}));
- elP('tab-meals').insertAdjacentHTML('afterbegin','<div class="tools"><button onclick="openProductPickerModal()">＋ Еда</button><button onclick="recentP()">Недавние</button><button onclick="copyP()">Как вчера</button><button onclick="elP(\'mealTargetBadge\').scrollIntoView({block:\'center\'})">Меню ↓</button></div>');
+ elP('tab-meals').querySelector('.pageTitleP').insertAdjacentHTML('afterend','<div class="tools"><button onclick="openProductPickerModal()">＋ Еда</button><button onclick="recentP()">Недавние</button><button onclick="copyP()">Как вчера</button><button onclick="elP(\'mealTargetBadge\').scrollIntoView({block:\'center\'})">Меню ↓</button></div>');
 }
 function copyP(){
  const items=state.dailyLogs[formatLocalDate(dateP(-1))]?.foods||[];

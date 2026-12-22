@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ec4899" id="metaThemeColor" />
+  <meta name="theme-color" content="#f8f5ef" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Прайм — Персональный трекер</title>
   <meta name="description" content="Персональный трекер прогресса с индивидуальным расчетом КБЖУ, умным меню, трекером привычек и обратной связью" />
@@ -856,7 +856,7 @@
       .nav-btn { flex: auto; }
     }
   </style>
-<link rel="stylesheet" href="mobile.css"></head>
+<link rel="stylesheet" href="mobile.css?v=wine1"></head>
 <body>
 <header>
   <div class="header-top">
@@ -935,7 +935,7 @@
     <!-- Live Daily Calorie & BJU Counter Split by Meals -->
     <div class="card">
       <div class="card-title">
-        <span>🔥 Калории и БЖУ по приемам пищи</span>
+        <span>Дневник питания</span>
         <span class="badge" id="cloudSyncBadge" title="Общая база продуктов">☁️ Синхронизация...</span>
       </div>
 
@@ -952,11 +952,11 @@
 
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; background:var(--surface); border:1.5px solid var(--border); border-radius:16px; padding:10px; text-align:center;">
         <div>
-          <div style="font-size:0.7rem; color:var(--muted); font-weight:700;">🍽️ Съедено</div>
+          <div style="font-size:0.7rem; color:var(--muted); font-weight:700;">Съедено</div>
           <div style="font-size:1rem; font-weight:900; color:var(--primary);" id="energyEatenVal">0 ккал</div>
         </div>
         <div style="border-left:1px solid var(--border); border-right:1px solid var(--border);">
-          <div style="font-size:0.7rem; color:var(--muted); font-weight:700;" id="energyBurnedLabel">🔥 Расход (база+акт.)</div>
+          <div style="font-size:0.7rem; color:var(--muted); font-weight:700;" id="energyBurnedLabel">Общий расход</div>
           <div style="font-size:1rem; font-weight:900; color:var(--success);" id="energyBurnedVal">0 ккал</div>
         </div>
         <div>
@@ -989,7 +989,7 @@
       <!-- Product Picker into Selected Meal -->
       <div id="foodAdderBox" style="background:var(--surface); border:1.5px solid var(--border); border-radius:14px; padding:10px; margin-bottom:8px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
-          <span style="font-size:0.78rem; font-weight:800; color:var(--primary-deep);">🍎 Добавить в прием пищи (<span id="productsTotalCount">40</span> прод.)</span>
+          <span style="font-size:0.78rem; font-weight:800; color:var(--primary-deep);">Добавить в приём пищи (<span id="productsTotalCount">40</span> прод.)</span>
           <div class="row" style="gap:4px;">
             <button class="btn-soft" style="padding:4px 8px; min-height:28px; font-size:0.72rem;" onclick="syncSharedProducts(true)">🔄 Обновить</button>
             <button class="btn-soft" style="padding:4px 8px; min-height:28px; font-size:0.72rem;" onclick="openProductModal()">+ Новый продукт</button>
@@ -1419,10 +1419,11 @@
   <div id="tab-profile" class="tab-pane">
     <div class="card">
       <div class="card-title">
-        <span>🎨 Тема оформления приложения</span>
+        <span>Оформление</span>
       </div>
       <div class="theme-grid" id="profileThemeGrid">
-        <div class="theme-pill" style="background:#ec4899;" data-t="pink" onclick="setTheme('pink')">Розовая</div>
+        <button class="theme-pill" style="background:#69263e;" data-t="pink" onclick="setTheme('pink')">Бордо</button>
+        <button class="theme-pill" style="background:#ec4899;" data-t="rose" onclick="setTheme('rose')">Розовая</button>
         <div class="theme-pill" style="background:#27272a; border:1px solid #52525b;" data-t="black" onclick="setTheme('black')">Черная</div>
         <div class="theme-pill" style="background:#0284c7;" data-t="blue" onclick="setTheme('blue')">Синяя</div>
         <div class="theme-pill" style="background:#9333ea;" data-t="purple" onclick="setTheme('purple')">Фиолет.</div>
@@ -1432,7 +1433,7 @@
 
     <div class="card">
       <div class="card-title">
-        <span><span id="profileCardIcon">🌸</span> Мой профиль и калораж</span>
+        <span><span id="profileCardIcon" hidden></span> Личные данные</span>
         <span class="bmi-pill" id="profileBmiBadge">ИМТ: —</span>
       </div>
       <div class="field">
@@ -1647,7 +1648,8 @@
     <div class="field">
       <label>Выбери тему оформления:</label>
       <div class="theme-grid" id="onbThemeGrid">
-        <div class="theme-pill active" style="background:#ec4899;" data-t="pink" onclick="setTheme('pink')">Розовая</div>
+        <button class="theme-pill active" style="background:#69263e;" data-t="pink" onclick="setTheme('pink')">Бордо</button>
+        <button class="theme-pill" style="background:#ec4899;" data-t="rose" onclick="setTheme('rose')">Розовая</button>
         <div class="theme-pill" style="background:#27272a; border:1px solid #52525b;" data-t="black" onclick="setTheme('black')">Черная</div>
         <div class="theme-pill" style="background:#0284c7;" data-t="blue" onclick="setTheme('blue')">Синяя</div>
         <div class="theme-pill" style="background:#9333ea;" data-t="purple" onclick="setTheme('purple')">Фиолет.</div>
@@ -2586,7 +2588,7 @@ appStore.activeUserId = uid;
     document.documentElement.setAttribute('data-theme', themeName);
     document.body.setAttribute('data-theme', themeName);
     document.body.dataset.look = themeName === 'black' ? 'tech' : themeName === 'purple' ? 'life' : 'soft';
-    const colors = { peach:'#ba5732',coffee:'#88634b',pink: '#ec4899', black: '#09090b', blue: '#0284c7', purple: '#9333ea', green: '#16a34a' };
+    const colors = { peach:'#ba5732',coffee:'#88634b',pink: '#f8f5ef', rose: '#ec4899', black: '#09090b', blue: '#0284c7', purple: '#9333ea', green: '#16a34a' };
     document.getElementById('metaThemeColor').setAttribute('content', colors[themeName] || '#ec4899');
     document.querySelectorAll('.theme-pill').forEach(p => {
       p.classList.toggle('active', p.getAttribute('data-t') === themeName);
@@ -3497,7 +3499,7 @@ invalidateProductsCache();
       renderProductSearchResults();
       const countEl = document.getElementById('productsTotalCount');
       if (countEl) countEl.textContent = allNow.length;
-      if (badge) badge.textContent = `☁️ Облако (${loaded.length} общ.)`;
+      if (badge) badge.textContent = `В облаке · ${loaded.length}`;
       if (showAlert) showAppAlert('Синхронизация', `База обновлена! Загружено общих продуктов: ${loaded.length}.`);
     } catch (err) {
       if (badge) badge.textContent = '📴 Офлайн-база';
@@ -3953,7 +3955,7 @@ let searchInputDebounceTimer = null;
         box.innerHTML = `
           <div class="meal-slot-header">
             <div style="cursor:pointer; flex:1;" onclick="${slotItems.length > 0 ? `toggleMealSlotCollapse('${slot.key}')` : `selectMealSlotForInput('${slot.key}')`}">
-              <div class="meal-slot-title">${slot.label} <span style="font-weight:700; color:var(--primary);">(${mKcal} / ~${recKcal} ккал)</span></div>
+              <div class="meal-slot-title">${slot.label.slice(slot.label.indexOf(" ")+1)} <span style="font-weight:700; color:var(--primary);">(${mKcal} / ~${recKcal} ккал)</span></div>
               <div class="meal-slot-sub">Б ${mP}г • Ж ${mF}г • У ${mC}г</div>
             </div>
             <div class="row" style="gap:5px; flex-wrap:nowrap;">
@@ -5510,7 +5512,7 @@ function renderSportAndEnergyBalance(sumEatenKcal) {
     if (p.goalType === 'gain') {
       netLbl.textContent = netBalance >= 0 ? '⚖️ Профицит' : '⚖️ Дефицит';
     } else {
-      netLbl.textContent = netBalance <= 0 ? '⚖️ Дефицит дня' : '⚖️ Профицит дня';
+      netLbl.textContent = netBalance <= 0 ? 'Дефицит' : 'Профицит';
     }
   }
 
@@ -6089,7 +6091,7 @@ list.innerHTML = favs.map((f, i) => `
     }
   }
 
-</script><script src="mobile.js"></script><script>
+</script><script src="mobile.js?v=wine1"></script><script>
   mountP();
   setupExtrasP();
   renderAll();
