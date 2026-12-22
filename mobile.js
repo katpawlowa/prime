@@ -24,7 +24,7 @@ function pickP(key){
 }
 function drinkP(){
  const log=ensureTodayLog();
- if(log.water>=state.profile.waterGoal){goP('dashboard');elP('waterCurrentLabel').scrollIntoView({block:'center'});return}
+ if(log.water>=state.profile.waterGoal){goP('dashboard');elP('waterCurrentLabel').closest('details').open=true;elP('waterCurrentLabel').scrollIntoView({block:'center'});return}
  log.water++;saveState();renderAll();
 }
 function sheetP(title,html){
@@ -63,7 +63,7 @@ function homeP(plan){
  <div class="pairp"><button class="panelp" onclick="goP('analytics')"><div class="flexp">${icoP('weight')} Вес ›</div><strong id="weightP"></strong><small>Мой прогресс</small></button>
  <button class="panelp" onclick="drinkP()"><div class="flexp">${icoP('water')} Вода ＋</div><strong>${Number(log.water)} / ${Number(p.waterGoal)}</strong><small>Стаканов сегодня</small></button></div>
  <div class="panelp"><div class="flexp"><h3>Приёмы пищи</h3><button onclick="goP('meals')"><small>Дневник ›</small></button></div>${meals}</div>
- <div class="panelp"><div class="flexp"><h3>Шаги</h3>${Number(log.steps)} / ${Number(p.stepGoal)}</div>${bar(log.steps,p.stepGoal,'var(--primary)')}<div class="flexp"><button onclick="elP('stepsManualInput').focus()">Ввести шаги</button><button onclick="recapP(0)">Мой день</button></div></div>`;
+ <div class="panelp"><div class="flexp"><h3>Шаги</h3>${Number(log.steps)} / ${Number(p.stepGoal)}</div>${bar(log.steps,p.stepGoal,'var(--primary)')}<div class="flexp"><button onclick="elP('stepsManualInput').closest('details').open=true;elP('stepsManualInput').focus()">Ввести шаги</button><button onclick="recapP(0)">Мой день</button></div></div>`;
  elP('helloP').textContent=(hour<5?'Доброй ночи':hour<12?'Доброе утро':hour<18?'Добрый день':'Добрый вечер')+', '+p.name+'!';
  elP('weightP').textContent=elP('statWeight').textContent;
  syncAvatarP();

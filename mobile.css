@@ -284,3 +284,48 @@ html[data-theme=black],body[data-theme=black]{
 .programs svg{display:block;width:25px;height:25px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .programs small{display:block;font:600 13px Manrope,sans-serif;color:var(--muted)}
 .workoutHint{font-size:14px;color:var(--muted);margin:10px 0}
+
+/* Training studio */
+#weekBox h3,#coach h2,#medals summary,.fold summary{font:600 19px/1.35 Lora,serif}
+#weekBox summary,#medals summary,.fold summary{cursor:pointer;padding:12px 0;color:var(--primary-deep)}
+#weekBox summary{font-size:15px;font-weight:700}
+#weekBox small,#awardNote,#sessionList{font-size:14px;color:var(--muted)}
+#weekBox details{border-top:1px solid var(--border);margin-top:8px}
+#sessionList{max-height:210px;overflow:auto}
+#sessionList p{padding:7px 0}
+#weekBox .dayRow{display:grid;grid-template-columns:52px 1fr auto;width:100%;padding:10px 6px;min-height:44px;background:transparent;color:var(--text);border:0;gap:7px;text-align:left;align-items:center;font-size:14px;cursor:pointer}
+#weekBox .currentDay{border-radius:12px;background:var(--surface-2)}
+#weekBox .dayRow:disabled{color:var(--muted);cursor:default}
+#weekForm label{display:block;font-size:14px;font-weight:650;margin-bottom:12px}
+#weekForm button,#btnStartTimer{width:100%;margin:12px 0;min-height:48px}
+#weekForm select,#library{width:100%;margin-top:5px}
+#weekBox,#courseBox{scroll-margin:12px}
+#todayTraining{order:3}
+#todayTraining p{margin:8px 0;color:var(--muted)}
+#homeView #todayTraining .goCourse,#coach .coachButtons button:first-child,#coach .resultCoach button{background:var(--primary);color:var(--card)!important;padding:9px 16px;border-radius:22px}
+#tab-dashboard details.fold,#medals{padding:5px 15px}
+.fold>.card{padding:10px;border:none;box-shadow:none}
+#awardCount{float:right;font:650 15px Manrope}
+.medal{display:flex;align-items:center;gap:15px;border-top:1px solid var(--border);padding:11px 0;color:var(--muted)}
+.medal svg{width:42px}
+.medal.earned{color:var(--primary-deep)}
+.medal.earned svg{color:#bb8b42}
+#awardNote{display:block;margin:10px 0}
+#coach{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:var(--bg-grad);color:var(--text);overflow:auto}
+#coach .coachShell,#coach .resultCoach{display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-align:center;width:min(100%,520px);margin:auto;min-height:100%;padding:calc(10px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+#coachStage svg{display:block;width:min(100%,33dvh,310px);margin:14px auto;border-radius:24px}
+#coach h2{font-size:clamp(21px,5vw,28px);margin:7px 0}
+#coach p,#coachNext{line-height:1.55;font-size:15px;color:var(--muted)}
+#coach strong{font:600 clamp(42px,8dvh,66px)/1.1 Manrope;font-variant-numeric:tabular-nums}
+#coach progress{width:100%;height:10px;accent-color:var(--primary)}
+#coach input{width:18px;height:18px;vertical-align:middle;accent-color:var(--primary)}
+.coachButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:0;background:var(--card);border-radius:26px;padding:4px}
+#coach .coachButtons button{font-size:15px;min-height:49px}
+#coach .resultCoach{justify-content:center;gap:24px}
+#homeView #todayTraining{order:2;background:var(--surface);border:1px solid var(--border)}
+#coach .coachButtons button{padding-inline:7px;line-height:1.2}
+#coach #coachStage p{font-size:clamp(14px,1.9dvh,16px)}
+@media(max-height:740px){
+ #coachStage svg{width:min(230px,25dvh);margin:7px auto}
+ #coach .coachShell{gap:7px}
+}
