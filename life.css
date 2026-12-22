@@ -44,3 +44,26 @@ html:is([data-size=large],[data-size=xl]) body :is(.tools button,.lifePanel labe
 [data-theme=black] .lifePanel button.btn{background:#ebc88f;color:#242222!important}
 .bodyLife [data-key]{stroke:var(--card);stroke-width:3;cursor:pointer}
 .bodyLife .picked{fill:var(--card)}
+
+/* Training and scanning controls */
+#manualSport,#previewSport,#sportHistory{scroll-margin:14px}
+:is(#manualSport,#previewSport) summary{cursor:pointer;color:var(--primary-deep);font-weight:750;line-height:1.45;padding:10px 0}
+#manualSport.card{padding-block:8px}
+#manualSport p{color:var(--muted);margin:4px 0 14px}
+#manualSport .field,#weekBox .flexp>*{min-width:0}
+#manualSport .row{align-items:flex-end}
+#sportActivitySelect,#library{width:100%;text-overflow:ellipsis;min-height:48px;font-size:16px}
+#courseBox #btnStartTimer{margin:0 0 10px}
+#previewSport,#sessionList>div{border-top:1px solid var(--border)}
+#sessionList>div{display:flex;align-items:center;gap:8px;padding:12px 0;line-height:1.5;overflow-wrap:anywhere}
+#sessionList button{flex:0 0 44px;margin-left:auto;min-height:44px}
+#weekBox .flexp{flex-wrap:wrap}
+.scanChoices,#scanResult:not(:empty){display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.lifePanel .scanChoices button{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:56px;padding:12px 16px;border:1px solid var(--border);text-align:left}
+.scanChoices svg{width:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#actionsP .lifePanel :is(button,input,select,textarea),.tools button{max-width:100%;min-width:0;box-sizing:border-box;white-space:normal}
+#actionsP .lifePanel button{height:auto;min-height:46px}
+.lifePanel .lifeForm>.btn{width:100%;margin:0}
+#actionsP .lifePanel input:not([type=checkbox]){width:100%}
+#actionsP .lifePanel input[type=file]{overflow:hidden}
+.tools button.btn-soft{flex:1 1 auto;overflow-wrap:normal!important}

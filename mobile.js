@@ -32,9 +32,9 @@ function sheetP(title,html){
  elP('panelTitle').textContent=title;elP('panelBody').innerHTML=html;elP('actionsP').showModal()
 }
 function quickP(){
- const actions=[['food','Еда'],['water','Вода'],['weight','Вес'],['sport','Спорт'],['photo','Фото'],['graph','Отчёт']];
+ const actions=[['food','Еда'],['water','Вода'],['weight','Вес'],['sport','Без таймера'],['photo','Фото'],['graph','Отчёт']];
  sheetP('Добавить','<div class="gridp">'+actions.map(([i,l],n)=>'<button id="q'+n+'">'+icoP(i)+l+'</button>').join('')+'</div>');
- actions.forEach((a,n)=>elP('q'+n).onclick=()=>{elP('actionsP').close();[()=>{goP('meals');openProductPickerModal()},drinkP,openReportModal,()=>{goP('roadmap');elP('sportActivitySelect').focus()},galleryLife,openReportModal][n]()})
+ actions.forEach((a,n)=>elP('q'+n).onclick=()=>{elP('actionsP').close();[()=>{goP('meals');openProductPickerModal()},drinkP,openReportModal,openManualActivity,galleryLife,openReportModal][n]()})
 }
 function dateP(offset){
  const d=new Date();d.setDate(d.getDate()+offset);return d

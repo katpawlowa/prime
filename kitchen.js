@@ -110,12 +110,14 @@ async function scanNumber(img){
  try{return (await zx.decodeFromImageElement(img)).getText()}finally{zx.reset()}
 }
 function scanLife(){
- panelLife('Добавить продукт',`<p>Фото обрабатывается на устройстве. Для поиска по коду отправляем номер в Open Food Facts.</p>
- <div class="lifeRow"><label class="btn-soft">Снять штрихкод<input hidden type="file" id="codePhoto" accept="image/*" capture="environment"></label>
- <label class="btn-soft">Еда по фото<input hidden type="file" id="foodPhoto" accept="image/*"></label></div>
- <small>Распознавание отдельных продуктов экспериментальное. При первом запуске загрузится около 7 МБ. Проверь результат и укажи порцию.</small>
+ panelLife('Сканер продуктов',`<div class="scanChoices">
+ <button class="btn-soft" type="button" onclick="elP('codePhoto').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16M7 4v13M10 4v16M14 4v13M17 4v16M21 4v16"/></svg>Снять штрихкод</button>
+ <input hidden type="file" id="codePhoto" accept="image/*" capture="environment">
+ <button class="btn-soft" type="button" onclick="elP('foodPhoto').click()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>Еда по фото</button>
+ <input hidden type="file" id="foodPhoto" accept="image/*"></div>
+ <small>Фото обрабатывается на устройстве. В Open Food Facts отправим только номер штрихкода.</small>
  ${lifeForm(lifeField('Номер штрихкода','code','','text','required inputmode="numeric" pattern="[0-9]{8,14}"'),'Найти по коду')}
- <div id="scanResult" aria-live="polite"></div>`);
+ <div id="scanResult" aria-live="polite"></div><small>Распознавание еды экспериментальное. При первом запуске загрузится около 7 МБ. Проверь результат и укажи порцию.</small>`);
  const box=elP('scanResult'),form=elP('panelBody').querySelector('form');
  const lookup=async code=>{
   if(!/^\d{8,14}$/.test(code))throw Error('Проверь номер кода.');

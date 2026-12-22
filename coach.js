@@ -274,7 +274,7 @@ function renderTraining(){
  if(trainingOwner!==appStore.activeUserId){
   trainingOwner=appStore.activeUserId;
   activeWorkoutIdx=id??0;advancedWorkout=pref.hard;
-  document.querySelectorAll('.fold,#medals,#weekBox details').forEach(d=>d.open=false);
+  document.querySelectorAll('.fold,#medals,#weekBox details,#manualSport,#previewSport').forEach(d=>d.open=false);
   renderWorkoutPresetDetails();
  }
  const label=id==null?'День отдыха':courseNames[id]+' · '+library[id].minutes+' мин';
@@ -290,8 +290,24 @@ function renderTraining(){
  }).join('');
  elP('weekLevel').textContent=(pref.hard?'Сложный':'Лёгкий')+' · до '+pref.limit+' мин · '+week.filter(i=>i!=null).length+' дн.';
  const rows=Object.entries(state.dailyLogs).sort(([a],[b])=>b.localeCompare(a));
- const history=rows.flatMap(([date,l])=>[...(l.guided||[])].reverse().map(x=>({...x,date})));
- elP('sessionList').innerHTML=history.length?history.slice(0,15).map(x=>`<p>${x.date.slice(5).split('-').reverse().join('.')} · ${courseNames[x.id]||'Занятие'} · ${x.hard?'сложный':'лёгкий'} · ${fmtClock(x.active+x.rest)} ${x.complete?'✓':'(частично)'}</p>`).join(''):'Здесь появятся занятия с таймером.';
+ const history=rows.flatMap(([date,l])=>[
+  ...(l.sportLogs||[]).map((x,i)=>({manual:true,x,date,i})).reverse(),
+  ...(l.guided||[]).map(x=>({x,date})).reverse()
+ ]);
+ const list=elP('sessionList');
+ list.textContent=history.length?'':'Здесь появятся твои тренировки.';
+ for(const {manual,x,date,i} of history.slice(0,Math.max(15,ensureTodayLog().sportLogs?.length||0))){
+  const row=document.createElement('div'),text=document.createElement('span');
+  text.textContent=(date===getTodayStr()?'Сегодня':shortDate(date))+' · '+(manual?
+   x.name+' · '+x.duration+' мин · ≈ '+x.kcal+' ккал':
+   (courseNames[x.id]||'Занятие')+' · '+(x.hard?'сложный':'лёгкий')+' · '+fmtClock(x.active+x.rest)+(x.complete?' ✓':' (частично)'));
+  row.append(text);
+  if(manual&&date===getTodayStr()){
+   const del=document.createElement('button');del.className='btn-soft';del.textContent='×';
+   del.setAttribute('aria-label','Удалить '+x.name);del.onclick=()=>deleteSportWorkoutLog(i);row.append(del);
+  }
+  list.append(row)
+ }
  renderAwards(rows,pref);
 }
 function renderAwards(rows,pref){
@@ -318,7 +334,7 @@ function renderAwards(rows,pref){
 }
 function mountTraining(){
  const sport=elP('tab-roadmap');
- sport.querySelector('.pageTitleP').after(elP('weekBox'),elP('courseBox'));
+ sport.querySelector('.pageTitleP').after(elP('courseBox'),elP('manualSport'),elP('weekBox'));
  const profile=elP('tab-profile');
  profile.querySelector('.tools').after(elP('medals'));
  const dashboard=elP('tab-dashboard');

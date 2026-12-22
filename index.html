@@ -844,7 +844,7 @@
       .nav-btn { flex: auto; }
     }
   </style>
-<link rel="stylesheet" href="mobile.css?v=life1"><link rel="stylesheet" href="life.css?v=life1"></head>
+<link rel="stylesheet" href="mobile.css?v=flow2"><link rel="stylesheet" href="life.css?v=flow2"></head>
 <body>
 <header>
   <div class="header-top">
@@ -1291,75 +1291,55 @@
   <!-- TAB 3: ROADMAP & WORKOUT TIMER -->
   <div id="tab-roadmap" class="tab-pane">
 
-<!-- Калькулятор расхода калорий по видам тренировок -->
-    <div class="card">
-      <div class="card-title">
-        <span>🏋‍♀ Дневник тренировок и расход калорий</span>
-        <span class="badge" id="sportBurnedBadge">Потрачено сегодня: 0 ккал</span>
-      </div>
-      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
-        Выбери вид активности и длительность — расход калорий рассчитается автоматически с учетом твоего текущего веса.
-      </p>
+    <details class="card" id="manualSport">
+      <summary>Записать без таймера</summary>
+      <p>Для занятий вне приложения. Тренировки с таймером сохраняются автоматически.</p>
       <div class="field">
-        <label>Вид тренировки / активности:</label>
+        <label for="sportActivitySelect">Активность</label>
         <select id="sportActivitySelect" onchange="updateSportBurnPreview()">
-          <option value="7.0|Силовая тренировка в зале">🏋 Силовая тренировка с весами (интенсивная)</option>
-          <option value="5.0|Силовая тренировка (средняя)">💪 Силовая тренировка / Тренажерный зал (средняя)</option>
-          <option value="8.5|Бег (трусцой 8-9 км/ч)">🏃 Бег трусцой (8–9 км/ч)</option>
-          <option value="11.0|Бег (быстрый / интервальный)">⚡ Быстрый или интервальный бег / HIIT</option>
-          <option value="4.3|Быстрая ходьба">🚶 Быстрая ходьба (6 км/ч)</option>
-          <option value="6.8|Велосипед / Сайкл">🚴 Велосипед / Велотренажер</option>
-          <option value="7.5|Плавание в бассейне">🏊 Плавание в бассейне</option>
-          <option value="6.5|Танцы / Аэробика / Зумба">💃 Танцы / Зумба / Аэробика</option>
-          <option value="3.3|Пилатес / Йога / Растяжка">Пилатес / Йога / Стретчинг</option>
-          <option value="6.0|Домашнее кардио / Фулбоди">🔥 Домашняя круговая тренировка (Фулбоди)</option>
+          <option value="7.0|Силовая тренировка в зале">Силовая · интенсивная</option>
+          <option value="5.0|Силовая тренировка (средняя)">Силовая · средняя</option>
+          <option value="8.5|Бег (трусцой 8-9 км/ч)">Бег · 8–9 км/ч</option>
+          <option value="11.0|Бег (быстрый / интервальный)">Бег · интервалы</option>
+          <option value="4.3|Быстрая ходьба">Ходьба · 6 км/ч</option>
+          <option value="6.8|Велосипед / Сайкл">Велосипед</option>
+          <option value="7.5|Плавание в бассейне">Плавание</option>
+          <option value="6.5|Танцы / Аэробика / Зумба">Танцы и аэробика</option>
+          <option value="3.3|Пилатес / Йога / Растяжка">Пилатес и йога</option>
+          <option value="6.0|Домашнее кардио / Фулбоди">Домашнее кардио</option>
         </select>
       </div>
       <div class="row" style="margin-bottom:10px;">
         <div class="field" style="flex:1; margin-bottom:0;">
-          <label>Длительность (мин):</label>
+          <label>Минуты</label>
           <input type="number" id="sportDurationInput" value="45" min="5" max="360" oninput="updateSportBurnPreview()" />
         </div>
         <div class="field" style="flex:1; margin-bottom:0;">
-          <label>Расчетный расход:</label>
+          <label>Расход</label>
           <div id="sportBurnPreview" style="min-height:46px; display:flex; align-items:center; justify-content:center; background:var(--surface); border:1.5px solid var(--border); border-radius:12px; font-weight:900; color:var(--success); font-size:1rem;">~0 ккал</div>
         </div>
       </div>
-      <button class="btn" style="width:100%;" onclick="addSportWorkoutLog()">+ Записать тренировку и сжечь калории</button>
-      <div id="sportLogsContainer" style="margin-top:10px;"></div>
-    </div>
+      <button class="btn-soft" style="width:100%" onclick="addSportWorkoutLog()">Сохранить в истории</button>
+    </details>
 
     <section id="weekBox" class="card">
       <div class="flexp"><h3>Моя неделя</h3><button class="btn-soft" onclick="editWeek()">Настроить</button></div>
       <small id="weekLevel"></small>
       <details><summary>Расписание на неделю</summary><div id="weekRows"></div></details>
-      <details><summary>История занятий</summary><div id="sessionList"></div></details>
+      <details id="sportHistory"><summary>История занятий</summary><div id="sessionList"></div></details>
     </section>
     <div class="card" id="courseBox">
-      <div class="card-title">
-        <span>Домашние тренировки</span>
-        <span class="badge" id="timerStatusBadge">Готов</span>
-      </div>
+      <label for="library">Программа</label>
+      <select id="library" onchange="selectWorkoutPreset(Number(this.value))"></select>
       <div class="levels" role="group" aria-label="Сложность">
         <button onclick="selectWorkoutPreset(activeWorkoutIdx, false)">Лёгкий</button>
         <button onclick="selectWorkoutPreset(activeWorkoutIdx, true)">Сложный</button>
       </div>
-      <div class="programs" role="group" aria-label="Вид тренировки">
-        <button onclick="selectWorkoutPreset(0)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M3 14Q6 14 8 10Q12 6 16 10Q18 14 21 14M9 10V15L18 19Q21 20 21 18Q21 16 18 16L6 21M15 10V15M8 16Q3 15 3 18Q3 20 6 20M12 19L16 21"/></svg>
-          Пилатес<small></small></button>
-        <button onclick="selectWorkoutPreset(1)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17H22M6 17A6 6 0 0 1 18 17M12 3V7M3 8L5 10M21 8L19 10M6 21H18"/></svg>
-          Зарядка<small></small></button>
-        <button onclick="selectWorkoutPreset(2)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V15M5 6V18M8 8V16M8 12H16M16 8V16M19 6V18M22 9V15"/></svg>
-          Фулбоди<small></small></button>
-      </div>
-      <label for="library">Все программы</label>
-      <select id="library" onchange="selectWorkoutPreset(Number(this.value))"></select>
       <button class="btn" id="btnStartTimer" onclick="startCoach()">Начать занятие</button>
-      <p class="workoutHint">Отдых входит во время занятия. Выбирай комфортный темп. Если появляется боль, остановись.</p>
-      <div class="workout-card" id="workoutPresetDetails"></div>
+      <details id="previewSport"><summary></summary>
+        <p class="workoutHint">Отдых входит во время занятия. Выбирай комфортный темп. Если появляется боль, остановись.</p>
+        <div class="workout-card" id="workoutPresetDetails"></div>
+      </details>
     </div>
   </div>
   <dialog id="coach" aria-label="Тренировка"></dialog>
@@ -4257,15 +4237,11 @@ function ensureUserCloudKey() {
 
   function renderWorkoutPresetDetails() {
     const preset = workoutPlans()[activeWorkoutIdx];
-    elP('library').innerHTML=workoutPlans().map((p,i)=>`<option value="${i}">${courseNames[i]} · ${p.minutes} мин</option>`).join('');
+    elP('library').innerHTML=workoutPlans().map((p,i)=>`<option value="${i}">${courseNames[i]}</option>`).join('');
     elP('library').value=activeWorkoutIdx;
-    elP('timerStatusBadge').textContent=preset.minutes+' мин';
+    elP('previewSport').querySelector('summary').textContent='Упражнения · '+preset.exercises.length;
     elP('btnStartTimer').textContent='Начать · '+preset.minutes+' мин';
     document.querySelectorAll('.levels button').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===Number(advancedWorkout)));
-    document.querySelectorAll('.programs button').forEach((btn,i)=>{
-      btn.setAttribute('aria-pressed',i===activeWorkoutIdx);
-      btn.querySelector('small').textContent=workoutPlans()[i].minutes+' мин';
-    });
     const box = document.getElementById('workoutPresetDetails');
     if (!box) return;
     let exHtml = `<div style="font-weight:800; color:var(--primary-deep); margin-bottom:8px;">${preset.title}</div>`;
@@ -5335,8 +5311,8 @@ function updateSportBurnPreview() {
 function addSportWorkoutLog() {
   const sel = document.getElementById('sportActivitySelect');
   const dur = parseFloat(document.getElementById('sportDurationInput')?.value) || 0;
-  if (!sel || dur <= 0) {
-    showAppAlert('Внимание', 'Укажите длительность тренировки в минутах!');
+  if (!sel || !elP('sportDurationInput').checkValidity() || !dur) {
+    showAppAlert('Внимание', 'Укажи от 5 до 360 целых минут.');
     return;
   }
   const [metStr, actName] = sel.value.split('|');
@@ -5347,17 +5323,21 @@ function addSportWorkoutLog() {
 
   const todayLog = ensureTodayLog();
   if (!todayLog.sportLogs) todayLog.sportLogs = [];
+  if(!todayLog.sportLogs.length)todayLog.beforeSport=!!todayLog.workout;
   todayLog.sportLogs.push({ name: actName, duration: dur, kcal: burned });
   todayLog.workout = true;
   saveState();
   renderAll();
-  showAppAlert('Спорт записан!', `🔥 ${actName} (${dur} мин) — сожжено ~${burned} ккал!`);
+  elP('manualSport').open=false;
+  elP('sportHistory').open=true;
+  elP('sportHistory').scrollIntoView({block:'nearest'});
 }
 
 function deleteSportWorkoutLog(idx) {
   const todayLog = ensureTodayLog();
   if (todayLog.sportLogs) {
     todayLog.sportLogs.splice(idx, 1);
+    if(!todayLog.sportLogs.length && todayLog.beforeSport===false && !todayLog.guided?.some(x=>x.complete))todayLog.workout=false;
     saveState();
     renderAll();
   }
@@ -5411,21 +5391,13 @@ function renderSportAndEnergyBalance(sumEatenKcal) {
     }
   }
 
-  const badge = document.getElementById('sportBurnedBadge');
-  if (badge) badge.textContent = `Спорт: ${sportBurn} ккал • Всего с организмом: ${totalBodyBurn} ккал`;
+}
 
-  const box = document.getElementById('sportLogsContainer');
-  if (box) {
-    box.innerHTML = sLogs.map((it, idx) => `
-      <div class="food-log-item">
-        <div><strong>${it.name}</strong> (${it.duration} мин)</div>
-        <div class="row" style="gap:6px;">
-          <strong style="color:var(--success);">-${it.kcal} ккал</strong>
-          <button class="btn-soft" style="padding:3px 7px; min-height:26px;" onclick="deleteSportWorkoutLog(${idx})">✕</button>
-        </div>
-      </div>
-    `).join('');
-  }
+function openManualActivity(){
+ goP('roadmap');
+ elP('manualSport').open=true;
+ elP('manualSport').scrollIntoView({block:'start'});
+ elP('sportActivitySelect').focus({preventScroll:true});
 }
 
 function saveCurrentSelectionAsFavPortion() {
@@ -5988,7 +5960,7 @@ list.innerHTML = favs.map((f, i) => `
     portionLife();
   }
 
-</script><script src="mobile.js?v=life1"></script><script src="coach.js?v=life1"></script><script src="life.js?v=life1"></script><script src="kitchen.js?v=life1"></script><script src="gallery.js?v=life1"></script><script src="settings.js?v=life1"></script><script>
+</script><script src="mobile.js?v=flow2"></script><script src="coach.js?v=flow2"></script><script src="life.js?v=flow2"></script><script src="kitchen.js?v=flow2"></script><script src="gallery.js?v=flow2"></script><script src="settings.js?v=flow2"></script><script>
   mountP();
   setupExtrasP();
   mountTraining();
