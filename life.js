@@ -88,7 +88,7 @@ function pointsLife(){
  const amounts=[10,15,20,30];
  criteria.forEach((value,i)=>{if(value)book[today+'-'+i]=amounts[i]});
  for(const r of life().reports||[])book['week-'+r.key]=50;
- return Object.values(book).reduce((a,b)=>a+b,0)-(life().spent||[]).reduce((a,b)=>a+b.cost,0);
+ return Object.values(book).reduce((a,b)=>a+b,0)-(life().spent||[]).reduce((a,b)=>a+(b.cancelled?0:b.cost),0);
 }
 function primeLabel(n){
  const forms={one:'прайм',few:'прайма',many:'праймов'};
@@ -102,14 +102,33 @@ const starterRewards=[
  {name:'Поход в музей или кино',cost:250},
  {name:'Мастер-класс на выбор',cost:500}
 ];
-function rewardLife(){
+const leisureRewards=[
+ {name:'Послушать любимый альбом',cost:20},
+ {name:'Кофе или чай в любимом месте',cost:40},
+ {name:'Час за любимой игрой',cost:50},
+ {name:'Прогулка с фотоаппаратом',cost:70},
+ {name:'Вечер настольных игр',cost:80},
+ {name:'Два часа на хобби',cost:120},
+ {name:'Пикник в парке',cost:160},
+ {name:'Вечер в боулинге',cost:200},
+ {name:'Поход в планетарий',cost:220},
+ {name:'Квест с друзьями',cost:300},
+ {name:'Билет на концерт',cost:450},
+ {name:'Поездка на день в соседний город',cost:600}
+];
+function rewardLife(showHistory=false){
  const l=life(),balance=pointsLife(),shop=l.shop??=[];
- if(!l.starterRewards){
-  for(const item of starterRewards)if(!shop.some(r=>r.name.trim().toLowerCase()===item.name.toLowerCase()))shop.push({...item});
-  l.starterRewards=true;
+ if(!l.leisureRewards){
+  const additions=l.starterRewards?leisureRewards:[...starterRewards,...leisureRewards];
+  for(const item of additions)if(!shop.some(r=>r.name.trim().toLowerCase()===item.name.toLowerCase()))shop.push({...item});
+  if(!l.starterRewards)shop.sort((a,b)=>a.cost-b.cost);
+  l.starterRewards=l.leisureRewards=true;
  }
  saveState();
  panelLife('Магазин наград',`<h2>${primeLabel(balance)}</h2>
+ <details class="rewardInfo" id="exchangeHistory" ${showHistory===true?'open':''}><summary>История обменов</summary>
+ <div class="rewardList">${(l.spent||[]).map((r,i)=>`<div><span>${escLife(r.name)}<small>${shortDate(r.date)} · ${r.cancelled?'Возвращено '+primeLabel(r.cost):'−'+primeLabel(r.cost)}</small></span>
+ ${r.cancelled?'':lifeBtn('Отменить','cancelExchange('+i+')')}</div>`).join('')||'Пока нет обменов'}</div></details>
  <details class="rewardInfo"><summary>Как заработать праймы</summary>
  <p>Раз в день · дневник +10, цель по воде +15, шаги +20, тренировка +30. За сохранённый недельный отчёт +50 раз в неделю.</p></details>
  <details class="rewardInfo"><summary>＋ Своя активность</summary>
@@ -118,7 +137,7 @@ function rewardLife(){
  <div class="rewardList">${shop.map((x,i)=>`<div><span>${escLife(x.name)}<small>${primeLabel(Number(x.cost))}</small></span>
  <button class="btn-soft" onclick="redeemLife(${i})" ${balance<x.cost?'disabled':''}>${balance<x.cost?'Не хватает '+(x.cost-balance):'Обменять'}</button>
  <button aria-label="Убрать из магазина" onclick="removeReward(${i})">×</button></div>`).join('')}</div>
- <h3>История обменов</h3><div class="rewardList">${(l.spent||[]).map(r=>`<div><span>${escLife(r.name)}<small>${shortDate(r.date)} · −${Number(r.cost)}</small></span></div>`).join('')||'Пока нет обменов'}</div>`);
+ `);
  bindLife(v=>{
   const name=v.name.trim();
   if(!name)throw Error('Введи название активности.');
@@ -131,10 +150,17 @@ function removeReward(i){
  if(!shop[i]||!confirm('Убрать «'+shop[i].name+'» из магазина? История обменов сохранится.'))return;
  shop.splice(i,1);rewardLife()
 }
+function cancelExchange(i){
+ const purchase=life().spent?.[i];
+ if(!purchase||purchase.cancelled)return;
+ if(!confirm('Отменить покупку «'+purchase.name+'» и вернуть '+primeLabel(purchase.cost)+'?'))return;
+ purchase.cancelled=true;
+ saveState();renderAll();rewardLife(true)
+}
 function redeemLife(i){
  const item=life().shop[i];if(!item||item.cost>pointsLife())return;
  if(!confirm('Обменять '+primeLabel(item.cost)+' на «'+item.name+'»?'))return;
- (life().spent??=[]).unshift({...item,date:getTodayStr()});saveState();renderAll();rewardLife()
+ (life().spent??=[]).unshift({...item,date:getTodayStr()});saveState();renderAll();rewardLife(true)
 }
 const saveKinds=['Еда','Транспорт','Покупки','Развлечения','Другое'];
 function jarOptions(){
