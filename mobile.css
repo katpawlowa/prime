@@ -260,7 +260,7 @@ html[data-theme=black],body[data-theme=black]{
 .ex-info-desc{font:500 14px/1.45 Manrope,sans-serif}
 .poseTile,.largePose{border:0;background:#fdf8f0;border-radius:14px;cursor:zoom-in}
 .poseTile{padding:3px;flex:0 0 clamp(80px,22vw,115px)}
-.poseTile span,.largePose{background-image:url(poses.webp);display:block;width:100%;background-repeat:no-repeat;border-radius:12px}
+.poseTile svg,.largePose{overflow:hidden;display:block;width:100%;background-repeat:no-repeat;border-radius:12px}
 .largePose{max-width:320px;margin:12px auto;cursor:default}
 @media(max-width:365px){
  .theme-pill{font-size:12px}
@@ -274,3 +274,13 @@ html[data-theme=black],body[data-theme=black]{
 .avatar-pill.active{transform:none}
 .poseTile{aspect-ratio:1;display:grid;place-items:center}
 @media(max-width:365px){.avatar-grid{grid-template-columns:repeat(4,1fr)}}
+.levels,.programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0}
+.levels{background:var(--surface-2);border-radius:16px;padding:4px}
+.programs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.levels button,.programs button{cursor:pointer;background:transparent;color:var(--text);border:1px solid transparent;min-height:44px;border-radius:13px;font:700 14px Manrope,sans-serif;padding:6px 1px}
+.levels [aria-pressed=true]{background:var(--card);color:var(--primary-deep);box-shadow:0 2px 6px #0001}
+.programs button{border-color:var(--border);padding-block:10px;font-size:clamp(12px,3.55vw,15px)}
+.programs [aria-pressed=true]{background:var(--surface);border-color:var(--primary);color:var(--primary-deep)}
+.programs svg{display:block;width:25px;height:25px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.programs small{display:block;font:600 13px Manrope,sans-serif;color:var(--muted)}
+.workoutHint{font-size:14px;color:var(--muted);margin:10px 0}

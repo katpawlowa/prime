@@ -844,7 +844,7 @@
       .nav-btn { flex: auto; }
     }
   </style>
-<link rel="stylesheet" href="mobile.css?v=poses1"></head>
+<link rel="stylesheet" href="mobile.css?v=levels1"></head>
 <body>
 <header>
   <div class="header-top">
@@ -1317,7 +1317,7 @@
           <option value="6.8|Велосипед / Сайкл">🚴 Велосипед / Велотренажер</option>
           <option value="7.5|Плавание в бассейне">🏊 Плавание в бассейне</option>
           <option value="6.5|Танцы / Аэробика / Зумба">💃 Танцы / Зумба / Аэробика</option>
-          <option value="3.3|Пилатес / Йога / Растяжка">🧘‍♀ Пилатес / Йога / Стретчинг</option>
+          <option value="3.3|Пилатес / Йога / Растяжка">Пилатес / Йога / Стретчинг</option>
           <option value="6.0|Домашнее кардио / Фулбоди">🔥 Домашняя круговая тренировка (Фулбоди)</option>
         </select>
       </div>
@@ -1338,17 +1338,25 @@
     <!-- Built-in Light Workout Timer -->
     <div class="card">
       <div class="card-title">
-        <span>⏱ Таймер легких домашних тренировок</span>
+        <span>Домашние тренировки</span>
         <span class="badge" id="timerStatusBadge">Готов</span>
       </div>
-      <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
-        Выбери мягкий комплекс на 15–25 минут без прыжков и нагрузки на суставы. После завершения тренировка автоматически засчитается в цели дня!
-      </p>
-      <div class="row" style="margin-bottom:8px;">
-        <button class="btn-soft" style="flex:1;" onclick="selectWorkoutPreset(0)">🧘‍♀ Пилатес (15 мин)</button>
-        <button class="btn-soft" style="flex:1;" onclick="selectWorkoutPreset(1)">🌿 Зарядка (10 мин)</button>
-        <button class="btn-soft" style="flex:1;" onclick="selectWorkoutPreset(2)">💪 Фулбоди (20 мин)</button>
+      <div class="levels" role="group" aria-label="Сложность">
+        <button onclick="selectWorkoutPreset(activeWorkoutIdx, false)">Лёгкий</button>
+        <button onclick="selectWorkoutPreset(activeWorkoutIdx, true)">Сложный</button>
       </div>
+      <div class="programs" role="group" aria-label="Вид тренировки">
+        <button onclick="selectWorkoutPreset(0)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M3 14Q6 14 8 10Q12 6 16 10Q18 14 21 14M9 10V15L18 19Q21 20 21 18Q21 16 18 16L6 21M15 10V15M8 16Q3 15 3 18Q3 20 6 20M12 19L16 21"/></svg>
+          Пилатес<small></small></button>
+        <button onclick="selectWorkoutPreset(1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17H22M6 17A6 6 0 0 1 18 17M12 3V7M3 8L5 10M21 8L19 10M6 21H18"/></svg>
+          Зарядка<small></small></button>
+        <button onclick="selectWorkoutPreset(2)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V15M5 6V18M8 8V16M8 12H16M16 8V16M19 6V18M22 9V15"/></svg>
+          Фулбоди<small></small></button>
+      </div>
+      <p class="workoutHint">Отдых входит во время занятия. Выбирай комфортный темп. Если появляется боль, остановись.</p>
       <div class="workout-card" id="workoutPresetDetails"></div>
       <div class="timer-display" id="workoutTimerDisplay">15:00</div>
       <div class="row">
@@ -2055,18 +2063,20 @@
   }
 
   function exerciseTile(pose) {
-    const poses = ['breath','catcow','bridge','sideleg','stretch','bounce','neck','sidebend','hiprot','inhale','march','squat','pushup','lunge','plank'];
-    const index = poses.indexOf(pose);
+    // Explicit viewports isolate each figure even when a thumbnail rounds to fractional pixels.
+    const windows = {
+      breath:[8,5,310,311], catcow:[326,27,310,282], bridge:[641,35,329,275],
+      sideleg:[3,367,318,262], stretch:[330,404,305,236], bounce:[651,316,310,327],
+      neck:[8,649,310,328], sidebend:[330,649,305,328], hiprot:[650,649,310,328],
+      inhale:[8,980,310,342], march:[330,980,305,342], squat:[649,980,315,342],
+      pushup:[3,1330,314,285], lunge:[330,1328,303,288], plank:[640,1332,330,283]
+    };
+    const [x,y,w,h] = windows[pose];
     const male = state.profile.gender === 'male';
-    const sheet = male ? 'poses-male.webp' : 'poses.webp';
-    const sheetHeight = male ? 1620 : 1619;
-    // Each row has a slightly different baseline in the illustrated sheet.
-    const row = Math.floor(index / 3);
-    const top = pose === "stretch" ? 404 : pose === "sideleg" ? 366 : [0,322,650,979,1324][row];
-    const height = pose === "stretch" ? 248 : pose === "sideleg" ? 274 : [320,322,325,342,295][row];
-    const x = [0,324,644][index%3];
     return `<button class="poseTile" aria-label="Увеличить иллюстрацию" onclick="showExercise(this)">
-      <span style="background-image:url(${sheet});aspect-ratio:324/${height};background-size:${971/324*100}% ${sheetHeight/height*100}%;background-position:${x/647*100}% ${top/(sheetHeight-height)*100}%"></span>
+      <svg viewBox="${x} ${y} ${w} ${h}" style="aspect-ratio:${w}/${h}" aria-hidden="true" overflow="hidden" preserveAspectRatio="xMidYMid slice">
+        <image width="971" height="${male?1620:1619}" href="${male?'poses-male.webp':'poses.webp'}"/>
+      </svg>
     </button>`;
   }
 
@@ -2074,7 +2084,7 @@
     const card = button.closest('.ex-item-card');
     sheetP(card.querySelector('.ex-info-title').textContent,'');
     const pose = button.firstElementChild.cloneNode(true);
-    pose.className = 'largePose';
+    pose.setAttribute('class','largePose');
     const info = card.querySelector('.ex-info-desc').cloneNode(true);
     elP('panelBody').append(pose,info);
   }
@@ -2114,6 +2124,39 @@
       ]
     }
   ];
+
+  const ADVANCED_WORKOUTS = [
+    {title:'Пилатес · Сила и контроль', exercises:[
+      ['breath',2,'Дыхание и разминка плеч','Сядь ровно. На вдохе раскрой рёбра, на выдохе мягко опусти плечи. Добавь круги плечами.'],
+      ['catcow',3,'Кошка-корова в медленном темпе','На четвереньках округляй и плавно разгибай спину по 4 секунды в каждую сторону. Не задерживай дыхание.'],
+      ['bridge',6,'Мостик с паузой','3 раунда по 2 минуты. Выполни 10 подъёмов, удерживая таз вверху 3 секунды и опуская за 3 секунды. Остаток раунда отдыхай.'],
+      ['sideleg',6,'Подъёмы ноги с удержанием','3 раза на каждую сторону. Поднимай ногу 40 секунд с паузой вверху на 2 секунды. На смену стороны и отдых — 20 секунд.'],
+      ['plank',5,'Планка на предплечьях','5 раундов по 35 секунд работы и 25 секунд отдыха. Держи корпус ровно. При необходимости опусти колени.'],
+      ['stretch',3,'Расслабление спины','Потянись вперёд в позе ребёнка. Между подходами медленно поднимайся на четвереньки.']
+    ]},
+    {title:'Зарядка · Баланс и выносливость', exercises:[
+      ['march',2,'Разогрев шагом','Начни спокойно. Постепенно увеличивай амплитуду движений рук и высоту подъёма коленей.'],
+      ['bounce',3,'Подъёмы на носки','3 раунда. В течение 40 секунд поднимайся на носки, задерживайся на 2 секунды и медленно опускайся. Затем 20 секунд отдыха. При необходимости держись за опору.'],
+      ['sidebend',2,'Боковые наклоны с вытяжением','Чередуй стороны. В комфортной точке задерживайся на 2 секунды, затем медленно возвращайся.'],
+      ['squat',3,'Приседания с паузой','3 раунда по 40 секунд с отдыхом 20 секунд. Опускайся за 3 секунды, задержись на секунду и плавно встань.'],
+      ['march',3,'Интервальный шаг','Трижды чередуй 40 секунд энергичного шага с высоким коленом и 20 секунд спокойного шага. Без прыжков.'],
+      ['inhale',2,'Восстановление дыхания','На вдохе потянись вверх, на выдохе опусти руки. Постепенно замедляй темп.']
+    ]},
+    {title:'Фулбоди · Силовые интервалы', exercises:[
+      ['march',4,'Активная разминка','Начни с обычного шага, постепенно поднимай колени выше и подключай руки.'],
+      ['squat',6,'Медленные приседания','6 раундов по 40 секунд работы и 20 секунд отдыха. Опускайся за 3 секунды, сделай паузу внизу и плавно встань.'],
+      ['pushup',5,'Отжимания с колен','5 раундов по 35 секунд работы и 25 секунд отдыха. Опускайся за 3 секунды, сохраняя прямую линию от коленей до плеч.'],
+      ['lunge',6,'Обратные выпады','6 раундов по 40 секунд работы и 20 секунд отдыха. Чередуй ноги, задерживайся внизу на 2 секунды.'],
+      ['bridge',3,'Мостик в медленном темпе','3 раунда по 45 секунд работы и 15 секунд отдыха. На выдохе подними таз, удерживай 3 секунды, плавно опусти.'],
+      ['plank',4,'Планка на предплечьях','4 раунда по 40 секунд работы и 20 секунд отдыха. Не прогибай поясницу. Если теряешь форму, опусти колени.'],
+      ['stretch',2,'Заминка','Плавно перейди в позу ребёнка. Расслабь плечи и восстанови дыхание.']
+    ]}
+  ].map(({title,exercises})=>{
+    const minutes=exercises.reduce((total,row)=>total+row[1],0);
+    return {title:title+' · '+minutes+' мин',minutes,exercises:exercises.map(([pose,time,label,desc])=>({
+      pose,name:label+' ('+time+' мин)',desc
+    }))};
+  });
 
   const FEMALE_REWARDS = [
     "Ароматная бомбочка для ванны и вечер при свечах",
@@ -2378,6 +2421,8 @@
   let onbSelectedAvatar = '🌸';
   let editingAdventIdx = null;
   let activeWorkoutIdx = 0;
+  let advancedWorkout = false;
+  function workoutPlans() { return advancedWorkout ? ADVANCED_WORKOUTS : WORKOUT_PRESETS; }
   let workoutSecondsLeft = 15 * 60;
   let workoutInterval = null;
   let sosInterval = null;
@@ -4201,14 +4246,23 @@ function ensureUserCloudKey() {
     listEl.scrollTop = scroll;
   }
 
-  function selectWorkoutPreset(idx) {
+  function selectWorkoutPreset(idx, advanced = advancedWorkout) {
+    if (idx === activeWorkoutIdx && advanced === advancedWorkout) return;
+    if ((workoutInterval || workoutSecondsLeft < workoutPlans()[activeWorkoutIdx].minutes * 60) &&
+        !confirm('При смене программы таймер начнётся заново. Переключить?')) return;
+    advancedWorkout = advanced;
     activeWorkoutIdx = idx;
     resetWorkoutTimer();
     renderWorkoutPresetDetails();
   }
 
   function renderWorkoutPresetDetails() {
-    const preset = WORKOUT_PRESETS[activeWorkoutIdx] || WORKOUT_PRESETS[0];
+    const preset = workoutPlans()[activeWorkoutIdx];
+    document.querySelectorAll('.levels button').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===Number(advancedWorkout)));
+    document.querySelectorAll('.programs button').forEach((btn,i)=>{
+      btn.setAttribute('aria-pressed',i===activeWorkoutIdx);
+      btn.querySelector('small').textContent=workoutPlans()[i].minutes+' мин';
+    });
     const box = document.getElementById('workoutPresetDetails');
     if (!box) return;
     let exHtml = `<div style="font-weight:800; color:var(--primary-deep); margin-bottom:8px;">${preset.title}</div>`;
@@ -4242,22 +4296,18 @@ function ensureUserCloudKey() {
     } else {
       btn.textContent = '⏸ Пауза';
       document.getElementById('timerStatusBadge').textContent = 'Идет тренировка';
+      const end = Date.now() + workoutSecondsLeft * 1000;
       workoutInterval = setInterval(() => {
-        if (workoutSecondsLeft > 0) {
-          workoutSecondsLeft--;
-          updateTimerDisplay();
-        } else {
-          clearInterval(workoutInterval);
-          workoutInterval = null;
-          finishWorkoutEarly();
-        }
+        workoutSecondsLeft = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        updateTimerDisplay();
+        if (!workoutSecondsLeft) finishWorkoutEarly();
       }, 1000);
     }
   }
 
   function resetWorkoutTimer() {
     if (workoutInterval) { clearInterval(workoutInterval); workoutInterval = null; }
-    const preset = WORKOUT_PRESETS[activeWorkoutIdx] || WORKOUT_PRESETS[0];
+    const preset = workoutPlans()[activeWorkoutIdx];
     workoutSecondsLeft = preset.minutes * 60;
     document.getElementById('btnStartTimer').textContent = '▶ Старт';
     document.getElementById('timerStatusBadge').textContent = 'Готов';
