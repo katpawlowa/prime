@@ -116,7 +116,7 @@ const leisureRewards=[
  {name:'Билет на концерт',cost:450},
  {name:'Поездка на день в соседний город',cost:600}
 ];
-function rewardLife(showHistory=false){
+function rewardLife(showHistory=false,offset=0){
  const l=life(),balance=pointsLife(),shop=l.shop??=[];
  if(!l.leisureRewards){
   const additions=l.starterRewards?leisureRewards:[...starterRewards,...leisureRewards];
@@ -134,10 +134,11 @@ function rewardLife(showHistory=false){
  <details class="rewardInfo"><summary>＋ Своя активность</summary>
  ${lifeForm(lifeField('Название','name','','text','required maxlength="60" placeholder="Урок танцев"')+lifeField('Цена в праймах','cost',100,'number','required min="1" max="100000"'),'Сохранить в магазине')}</details>
  <small>Цена фиксирована. Активность можно выбирать повторно.</small>
- <div class="rewardList">${shop.map((x,i)=>`<div><span>${escLife(x.name)}<small>${primeLabel(Number(x.cost))}</small></span>
+ <div class="rewardList" id="rewardCatalog" tabindex="0" role="region" aria-label="Список наград">${shop.map((x,i)=>`<div><span>${escLife(x.name)}<small>${primeLabel(Number(x.cost))}</small></span>
  <button class="btn-soft" onclick="redeemLife(${i})" ${balance<x.cost?'disabled':''}>${balance<x.cost?'Не хватает '+(x.cost-balance):'Обменять'}</button>
  <button aria-label="Убрать из магазина" onclick="removeReward(${i})">×</button></div>`).join('')}</div>
  `);
+ elP('rewardCatalog').scrollTop=offset;
  bindLife(v=>{
   const name=v.name.trim();
   if(!name)throw Error('Введи название активности.');
@@ -148,19 +149,19 @@ function rewardLife(showHistory=false){
 function removeReward(i){
  const shop=life().shop;
  if(!shop[i]||!confirm('Убрать «'+shop[i].name+'» из магазина? История обменов сохранится.'))return;
- shop.splice(i,1);rewardLife()
+ shop.splice(i,1);rewardLife(false,elP('rewardCatalog').scrollTop)
 }
 function cancelExchange(i){
  const purchase=life().spent?.[i];
  if(!purchase||purchase.cancelled)return;
  if(!confirm('Отменить покупку «'+purchase.name+'» и вернуть '+primeLabel(purchase.cost)+'?'))return;
  purchase.cancelled=true;
- saveState();renderAll();rewardLife(true)
+ saveState();renderAll();rewardLife(true,elP('rewardCatalog').scrollTop)
 }
 function redeemLife(i){
  const item=life().shop[i];if(!item||item.cost>pointsLife())return;
  if(!confirm('Обменять '+primeLabel(item.cost)+' на «'+item.name+'»?'))return;
- (life().spent??=[]).unshift({...item,date:getTodayStr()});saveState();renderAll();rewardLife(true)
+ (life().spent??=[]).unshift({...item,date:getTodayStr()});saveState();renderAll();rewardLife(false,elP('rewardCatalog').scrollTop)
 }
 const saveKinds=['Еда','Транспорт','Покупки','Развлечения','Другое'];
 function jarOptions(){

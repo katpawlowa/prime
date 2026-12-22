@@ -81,3 +81,18 @@ html:is([data-size=large],[data-size=xl]) body :is(.tools button,.lifePanel labe
  #actionsP .rewardList button{max-width:100%}
  .rewardList button[aria-label]{margin-left:auto}
 }
+
+#rewardCatalog,#exchangeHistory .rewardList{
+ overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;
+ scrollbar-color:var(--primary) var(--surface);scrollbar-gutter:stable;
+ max-height:clamp(150px,38dvh,380px);
+}
+#rewardCatalog{border-block:1px solid var(--border)}
+#rewardCatalog>div:first-child{border-top:0}
+#exchangeHistory .rewardList{max-height:25dvh}
+#actionsP:has(#rewardCatalog) .lifePanel{gap:6px}
+#actionsP:has(#rewardCatalog) .rewardInfo summary{padding:8px 0}
+#actionsP:has(#rewardCatalog) .lifePanel:not(:has(details[open])){
+ display:flex;flex-direction:column;max-height:max(390px,calc(85dvh - 110px - env(safe-area-inset-bottom)));
+}
+#actionsP:has(#rewardCatalog) .lifePanel>*:not(#rewardCatalog){flex-shrink:0}
