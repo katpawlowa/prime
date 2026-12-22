@@ -844,7 +844,7 @@
       .nav-btn { flex: auto; }
     }
   </style>
-<link rel="stylesheet" href="mobile.css?v=studio1"></head>
+<link rel="stylesheet" href="mobile.css?v=life1"><link rel="stylesheet" href="life.css?v=life1"></head>
 <body>
 <header>
   <div class="header-top">
@@ -1283,13 +1283,7 @@
       <p style="font-size:0.76rem; color:var(--muted); margin-bottom:10px;">
         Фотографии никуда не загружаются в интернет и хранятся только в памяти твоего устройства.
       </p>
-      <div class="row">
-        <input type="text" id="photoLabelInput" placeholder="Подпись к фото" style="flex:1;" />
-        <label class="btn" style="cursor:pointer;">
-          + Добавить фото
-          <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
-        </label>
-      </div>
+      <button class="btn" onclick="galleryLife()">Открыть фотодневник</button>
       <div class="photo-grid" id="photoDiaryGrid"></div>
     </div>
   </div>
@@ -1796,6 +1790,7 @@
       <label>Название блюда:</label>
       <input type="text" id="crName" placeholder="Например: Сырники с вишней" />
     </div>
+    <p>КБЖУ всего блюда до деления на порции</p>
     <div class="row">
       <div class="field" style="flex:1;">
         <label>Ккал:</label>
@@ -1825,7 +1820,9 @@
    <div id="crAddedIngList" style="margin-top:6px;"></div>
  </div>
  <div class="field">
-   <label>Ингредиенты текстом (заполняется само или вручную):</label>
+   <label>Вес готового блюда, г<input type="number" id="dishWeight" min="1"></label>
+   <label>Вес порции, г<input type="number" id="dishPortion" min="1"></label><p id="dishResult"></p>
+   <label for="crIng">Ингредиенты на всё блюдо</label>
    <input type="text" id="crIng" placeholder="Творог 150 г, яйцо 1 шт..." />
  </div>
     <div class="field">
@@ -2605,7 +2602,7 @@ appStore.activeUserId = uid;
         div.textContent = ico;
         div.setAttribute('aria-pressed',div.classList.contains('active'));
         div.setAttribute('aria-label', AVATAR_LABELS[AVATAR_OPTIONS.indexOf(ico)]);
-        div.onclick = () => { state.profile.avatar = ico; saveState(); syncAvatarP(); renderAvatarGrids(); };
+        div.onclick = () => { life().customAvatar=false; state.profile.avatar = ico; saveState(); syncAvatarP(); renderAvatarGrids(); };
         profGrid.appendChild(div);
       });
     }
@@ -3287,13 +3284,14 @@ const userCloudKey = ensureUserCloudKey();
     renderWorkoutPresetDetails();
     renderSavings();
    renderHeatmap();
-    renderPhotoDiary();
+    renderLife();
     renderAdvent();
     if (document.getElementById('tab-analytics')?.classList.contains('active')) {
       renderAllCharts();
     }
+    elP("kitchenStatus").textContent="";
     if (!state.currentMenu || state.currentMenu.length === 0) {
-      generateMenu(1, false);
+      generateMenu(1, false,false);
     } else {
       renderMenuAndShopping();
     }
@@ -3883,7 +3881,7 @@ let searchInputDebounceTimer = null;
     else if (meal.cat === 'dinner') targetSlot = 'dinner';
     else targetSlot = mealsCount === 5 ? 'snack1' : (mealsCount === 4 ? 'snack' : 'lunch');
 
-    logFoodEntry(meal.name, null, meal.kcal, meal.p, meal.f, meal.c, targetSlot);
+    logFoodEntry(meal.name, meal.readyGrams||null, meal.kcal, meal.p, meal.f, meal.c, targetSlot);
     showAppAlert('Добавлено', `✅ «${meal.name}» (+${meal.kcal} ккал) добавлено в дневник питания!`);
   }
 
@@ -4103,7 +4101,7 @@ function ensureUserCloudKey() {
         ...data,
         onboarded: true,
         cloudSyncKey: rawKey,
-        photos: preservedPhotos,
+        photos: preservedPhotos, life:state.life,
         sharedProducts: appStore.sharedProducts || []
       };
       saveState();
@@ -4173,7 +4171,7 @@ function ensureUserCloudKey() {
 
   function quickAddSaving(item, amount) {
     if (!state.savingsLogs) state.savingsLogs = [];
-    state.savingsLogs.push({ date: getTodayStr(), item, amount });
+    state.savingsLogs.push({ date: getTodayStr(), item, amount, ...jarEntry() });
     saveState();
     renderSavings();
     document.getElementById('savingsLogList').scrollTop = 0;
@@ -4187,7 +4185,7 @@ function ensureUserCloudKey() {
       return;
     }
     if (!state.savingsLogs) state.savingsLogs = [];
-    state.savingsLogs.push({ date: getTodayStr(), item, amount });
+    state.savingsLogs.push({ date: getTodayStr(), item, amount, ...jarEntry() });
     document.getElementById('savingItemInput').value = '';
     document.getElementById('savingAmountInput').value = '';
     saveState();
@@ -4241,7 +4239,7 @@ function ensureUserCloudKey() {
         '<div class="row"><strong style="color:var(--success)"></strong><button class="btn-soft">✕</button></div>';
       const [info, actions] = row.children;
       info.firstChild.textContent = entry.item;
-      info.lastChild.textContent = entry.date;
+      info.lastChild.textContent = [entry.date,entry.kind,entry.jar&&jarOptions()[entry.jar]].filter(Boolean).join(' · ');
       actions.firstChild.textContent = '+' + entry.amount.toLocaleString('ru-RU') + ' ₽';
       actions.lastChild.setAttribute('aria-label', 'Удалить запись ' + entry.item);
       actions.lastChild.onclick = () => deleteSaving(idx);
@@ -4374,61 +4372,6 @@ function ensureUserCloudKey() {
       cell.textContent = `${day}${marks}`;
       cell.title = `${dStr}.${mStr}.${year}${isStartDay ? ' (Старт пути)' : ''}: выполнено ${score}/${maxScore} целей${hasWorkout ? ' • Была тренировка ⭐' : ''}`;
       grid.appendChild(cell);
-    }
-  }
-
-  function handlePhotoUpload(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    const label = document.getElementById('photoLabelInput').value.trim() || new Date().toLocaleDateString('ru-RU');
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement('canvas');
-        const maxW = 480;
-        const scale = Math.min(1, maxW / img.width);
-        canvas.width = img.width * scale;
-        canvas.height = img.height * scale;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const compressed = canvas.toDataURL('image/jpeg', 0.72);
-        state.photos.push({ date: getTodayStr(), label, dataUrl: compressed });
-        document.getElementById('photoLabelInput').value = '';
-        saveState();
-        renderPhotoDiary();
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function renderPhotoDiary() {
-    const grid = document.getElementById('photoDiaryGrid');
-    if (!grid) return;
-    grid.innerHTML = '';
-    if (!state.photos || state.photos.length === 0) {
-      grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.78rem; color:var(--muted); text-align:center; padding:12px;">Пока нет загруженных фото. Добавь первое фото «Старт»!</div>`;
-      return;
-    }
-    state.photos.forEach((ph, idx) => {
-      const card = document.createElement('div');
-      card.className = 'photo-card';
-      card.innerHTML = `
-        <img src="${ph.dataUrl}" alt="${ph.label}" />
-        <div style="font-size:0.76rem; font-weight:800;">${ph.label}</div>
-        <div style="font-size:0.68rem; color:var(--muted);">${ph.date}</div>
-        <button class="btn-soft" style="margin-top:4px; padding:4px 8px; font-size:0.7rem;" onclick="deletePhoto(${idx})">Удалить</button>
-      `;
-      grid.appendChild(card);
-    });
-  }
-
-  function deletePhoto(idx) {
-    if (confirm('Удалить это фото из дневника?')) {
-      state.photos.splice(idx, 1);
-      saveState();
-      renderPhotoDiary();
     }
   }
 
@@ -5173,7 +5116,7 @@ function renderSummaryDonuts() {
       const matched = res.filter(x => keywords.some(kw => x.name.toLowerCase().includes(kw) || x.tags.some(t => t.includes(kw))));
       if (matched.length > 0) return matched;
     }
-    return res.length > 0 ? res : arr;
+    return res;
   }
 
   function calcDishCookedGrams(ingredients) {
@@ -5207,9 +5150,9 @@ function scaleIngredientText(ing, scale) {
 
 function scaleMealObj(m, scale) {
   const isGain = state.profile?.goalType === 'gain';
-  const pBoost = isGain ? 1.12 : 1.0;
+  const pBoost = isGain && !m.custom ? 1.12 : 1.0;
   const scaledIngredients = (m.ingredients || []).map(ing => scaleIngredientText(ing, scale));
-  const readyGrams = calcDishCookedGrams(scaledIngredients);
+  const readyGrams = m.readyGrams?Math.round(m.readyGrams*scale):calcDishCookedGrams(scaledIngredients);
   return {
     ...m,
     kcal: Math.round(m.kcal * scale),
@@ -5221,55 +5164,21 @@ function scaleMealObj(m, scale) {
   };
 }
 
-  function generateMenu(days = 1, onlyFavorites = false, shouldSave = true) {
-    const pref = (document.getElementById('mealPrefInput')?.value || '').toLowerCase().trim();
-    const db = getFullRecipesDB();
-
-    const bPool = shuffleArray(filterRecipesByPref(db.breakfast, pref, onlyFavorites));
-    const lPool = shuffleArray(filterRecipesByPref(db.lunch, pref, onlyFavorites));
-    const dPool = shuffleArray(filterRecipesByPref(db.dinner, pref, onlyFavorites));
-    const tPool = shuffleArray(filterRecipesByPref(db.treat20, pref, onlyFavorites));
-
-    const latest = state.history[state.history.length - 1] || { weight: state.profile.startWeight };
-    const stagePlan = getCurrentDynamicPlan(latest.weight, state.profile);
-    const scale = stagePlan.kcal / 1600;
-
-    const menu = [];
-    for (let d = 0; d < days; d++) {
-      const sb = scaleMealObj(bPool[d % bPool.length], scale);
-      const sl = scaleMealObj(lPool[d % lPool.length], scale);
-      const sdn = scaleMealObj(dPool[d % dPool.length], scale);
-      const st = scaleMealObj(tPool[d % tPool.length], scale);
-      menu.push({
-        day: days === 1 ? 'Меню на сегодня' : `День ${d + 1}`,
-        totalKcal: sb.kcal + sl.kcal + sdn.kcal + st.kcal,
-        items: [
-          { cat: 'breakfast', type: 'Завтрак', ...sb },
-          { cat: 'lunch', type: 'Обед', ...sl },
-          { cat: 'dinner', type: 'Ужин', ...sdn },
-          { cat: 'treat20', type: 'Перекус / Радость 20%', ...st }
-        ]
-      });
-    }
-    state.currentMenu = menu;
-    state.checkedShopping = {};
-    if (shouldSave) saveState();
-    renderMenuAndShopping();
-  }
-
+  function generateMenu(days=1,only=false,save=true){menuPlan(days,only,save)}
   function swapSingleMeal(dayIdx, mealIdx) {
     const dayObj = state.currentMenu[dayIdx];
     if (!dayObj) return;
     const oldMeal = dayObj.items[mealIdx];
     const db = getFullRecipesDB();
     const pool = db[oldMeal.cat] || db.breakfast;
-    const candidates = pool.filter(x => x.id !== oldMeal.id);
-    const nextRaw = candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : pool[0];
-
     const latest = state.history[state.history.length - 1] || { weight: state.profile.startWeight };
     const stagePlan = getCurrentDynamicPlan(latest.weight, state.profile);
     const scale = stagePlan.kcal / 1600;
-    const scaled = scaleMealObj(nextRaw, scale);
+    const remaining=(life().kitchen?.budget||Infinity)-sumP(dayObj.items.filter(m=>m!==oldMeal),'rub');
+    const choices=filterRecipesByPref(pool.filter(x=>x.id!==oldMeal.id&&allowedDish(x)&&Math.ceil(dishPrice(x)*scale)<=remaining),elP('mealPrefInput').value.toLowerCase(),false);
+    if(!choices.length)return showAppAlert('Нет замены','Проверь бюджет и исключения.');
+    const nextRaw=shuffleArray(choices)[0];
+    const scaled = {...scaleMealObj(nextRaw, scale),rub:Math.ceil(dishPrice(nextRaw)*scale)};
 
     dayObj.items[mealIdx] = { cat: oldMeal.cat, type: oldMeal.type, ...scaled };
     dayObj.totalKcal = dayObj.items.reduce((acc, m) => acc + m.kcal, 0);
@@ -5287,6 +5196,7 @@ function scaleMealObj(m, scale) {
   }
 
   function openCustomRecipeModal() {
+    elP('dishWeight').value=elP('dishPortion').value='';
     crAddedIngredients = [];
     crSelectedProd = null;
     if (document.getElementById('crProdSearch')) document.getElementById('crProdSearch').value = '';
@@ -5299,10 +5209,8 @@ function scaleMealObj(m, scale) {
   function saveCustomRecipe() {
     const cat = document.getElementById('crCategory').value;
     const name = document.getElementById('crName').value.trim();
-    const kcal = parseInt(document.getElementById('crKcal').value, 10) || 400;
-    const p = parseInt(document.getElementById('crP').value, 10) || 25;
-    const f = parseInt(document.getElementById('crF').value, 10) || 12;
-    const c = parseInt(document.getElementById('crC').value, 10) || 45;
+    const {total,serving,ratio,values:[kcal,p,f,c]}=portionLife();
+    if(!(kcal>0)||Math.min(p,f,c,total,serving)<0||!!total!==!!serving||serving>total||/[<>]/.test(name+elP('crIng').value+elP('crSteps').value))return showAppAlert('Проверь рецепт','Нужны калории, корректные веса и текст без угловых скобок.');
     const ingStr = document.getElementById('crIng').value.trim();
     const steps = document.getElementById('crSteps').value.trim() || 'Приготовить по своему фирменному рецепту.';
     if (!name) {
@@ -5313,7 +5221,7 @@ function scaleMealObj(m, scale) {
     const ingredients = ingStr ? ingStr.split(',').map(s => s.trim()).filter(Boolean) : [name];
     const newId = 'custom_' + Date.now();
     if (!state.customRecipes) state.customRecipes = { breakfast: [], lunch: [], dinner: [], treat20: [] };
-    state.customRecipes[cat].push({ id: newId, name, kcal, p, f, c, tags: ['свое'], ingredients, steps });
+    state.customRecipes[cat].push({ id: newId, name, kcal, p, f, c, tags: ['свое'], custom:true, readyGrams:serving, total, originalIngredients:ingredients,ingredients:ingredients.map(x=>scaleIngredientText(x,ratio)), steps });
     state.favoriteIds.push(newId);
     saveState();
     closeCustomRecipeModal();
@@ -5329,7 +5237,7 @@ function scaleMealObj(m, scale) {
     state.currentMenu.forEach((dayObj, dIdx) => {
       const card = document.createElement('div');
       card.className = 'card';
-      let html = `<div class="card-title"><span>🍽 ${dayObj.day}</span><span class="badge">${dayObj.totalKcal} ккал</span></div>`;
+      let html = `<div class="card-title"><span>🍽 ${dayObj.day} ${dayObj.items.every(m=>m.rub)?'· ≈ '+moneyLife(sumP(dayObj.items,'rub')):''}</span><span class="badge">${dayObj.totalKcal} ккал</span></div>`;
       dayObj.items.forEach((meal, mIdx) => {
         const recId = `rec-${dIdx}-${mIdx}`;
         const isFav = (state.favoriteIds || []).includes(meal.id);
@@ -5362,7 +5270,9 @@ function scaleMealObj(m, scale) {
 
     const shopContainer = document.getElementById('shoppingListContainer');
     shopContainer.innerHTML = '';
-    Array.from(shopSet).forEach((item) => {
+    let aisle='';
+    Array.from(shopSet).sort((a,b)=>aisleLife(a).localeCompare(aisleLife(b))).forEach((item) => {
+      if(aisle!==aisleLife(item))shopContainer.append(Object.assign(document.createElement('h4'),{textContent:aisle=aisleLife(item)}));
       const row = document.createElement('div');
       const checked = !!state.checkedShopping[item];
       row.className = 'shop-item' + (checked ? ' checked' : '');
@@ -5649,13 +5559,14 @@ list.innerHTML = favs.map((f, i) => `
       const row = document.createElement('div');
       row.className = 'ppmFavorite';
       row.innerHTML = '<div><strong></strong><small></small></div><button class="btn-soft">＋</button>';
-      const portionText = item.portionText || (item.grams ? item.grams + ' г' : '1 порция');
+      const grams=item.grams||item.readyGrams||null;
+      const portionText = item.portionText || (grams ? grams + ' г' : '1 порция');
       row.querySelector('strong').textContent = item.name;
       row.querySelector('small').textContent = portionText + ' · ' + item.kcal + ' ккал';
       const add = row.querySelector('button');
       add.setAttribute('aria-label','Добавить ' + item.name);
       add.onclick = () => {
-        ppmCartItems.push({name:item.name, grams:item.grams ?? null, portionText,
+        ppmCartItems.push({name:item.name, grams, portionText,
           kcal:Number(item.kcal), p:Number(item.p||0), f:Number(item.f||0), c:Number(item.c||0)});
         updatePpmCartBadges();
         status.textContent = 'В списке · ' + item.name;
@@ -6074,13 +5985,16 @@ list.innerHTML = favs.map((f, i) => `
       document.getElementById('crF').value = Math.round(crAddedIngredients.reduce((s, x) => s + x.f, 0));
       document.getElementById('crC').value = Math.round(crAddedIngredients.reduce((s, x) => s + x.c, 0));
     }
+    portionLife();
   }
 
-</script><script src="mobile.js?v=studio1"></script><script src="coach.js?v=studio1"></script><script>
+</script><script src="mobile.js?v=life1"></script><script src="coach.js?v=life1"></script><script src="life.js?v=life1"></script><script src="kitchen.js?v=life1"></script><script src="gallery.js?v=life1"></script><script src="settings.js?v=life1"></script><script>
   mountP();
   setupExtrasP();
   mountTraining();
+  mountLife();
   renderAll();
+  if(state.onboarded&&life().start in startsLife)goP(life().start);
   syncSharedProducts(false);
 </script>
 </body>

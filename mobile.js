@@ -34,7 +34,7 @@ function sheetP(title,html){
 function quickP(){
  const actions=[['food','Еда'],['water','Вода'],['weight','Вес'],['sport','Спорт'],['photo','Фото'],['graph','Отчёт']];
  sheetP('Добавить','<div class="gridp">'+actions.map(([i,l],n)=>'<button id="q'+n+'">'+icoP(i)+l+'</button>').join('')+'</div>');
- actions.forEach((a,n)=>elP('q'+n).onclick=()=>{elP('actionsP').close();[()=>{goP('meals');openProductPickerModal()},drinkP,openReportModal,()=>{goP('roadmap');elP('sportActivitySelect').focus()},()=>elP('uploadP').click(),openReportModal][n]()})
+ actions.forEach((a,n)=>elP('q'+n).onclick=()=>{elP('actionsP').close();[()=>{goP('meals');openProductPickerModal()},drinkP,openReportModal,()=>{goP('roadmap');elP('sportActivitySelect').focus()},galleryLife,openReportModal][n]()})
 }
 function dateP(offset){
  const d=new Date();d.setDate(d.getDate()+offset);return d
@@ -73,7 +73,7 @@ function syncAvatarP(){
  const avatar=state.profile.avatar?.startsWith('👱')?'👱':state.profile.avatar||'🌸';
  for(const id of ['navProfileIcon','homeAvatar','profileCardIcon']){
   const mark=elP(id);
-  if(mark)mark.textContent=avatar;
+  if(mark){mark.textContent=avatar;if(life().customAvatar)loadMedia('avatar',mark)}
  }
 }
 function mountP(){
@@ -81,7 +81,6 @@ function mountP(){
  elP('tab-meals').prepend(elP('calConsumedVal').closest('.card'));
  elP('tab-profile').insertAdjacentHTML('afterbegin','<div class="tools"><button onclick="goP(\'analytics\')">Прогресс</button><button id="navAdventBtn" onclick="goP(\'advent\')">Адвент</button><button onclick="openAccountsModal()">Аккаунты</button></div>');
  elP('bottomNavContainer').innerHTML=navP.map(([id,i,l])=>l?`<button id="to-${id}" class="nav-btn ${id==='dashboard'?'active':''}" onclick="goP('${id}')">${id==='profile'?'<span class="avatarMark" id="navProfileIcon" aria-hidden="true"></span>':icoP(i)}${l}</button>`:`<button class="addp" aria-label="Добавить" onclick="quickP()">${icoP(i)}</button>`).join('');
- document.querySelector('[onchange*="handlePhotoUpload"]').id='uploadP';
  document.body.insertAdjacentHTML('beforeend','<dialog id="actionsP"><div class="flexp"><h3 id="panelTitle"></h3><button aria-label="Закрыть" onclick="this.closest(\'dialog\').close()">✕</button></div><div id="panelBody"></div></dialog>');
 }
 function setupStepsP(){
@@ -115,13 +114,6 @@ function setupStepsP(){
  new MutationObserver(()=>{if(!elP('onboardingModal').classList.contains('open'))show(0)}).observe(elP('onboardingModal'),{attributes:true,attributeFilter:['class']});
  show(0)
 }
-function compareP(){
- const photos=state.photos||[];
- if(photos.length<2)return showAppAlert('Сравнение','Добавь хотя бы две фотографии.');
- sheetP('Первое и последнее фото','<div id="compareP"><img alt="Последнее"><img alt="Первое"><i></i></div><input style="width:100%" type="range" aria-label="Граница сравнения" oninput="slideP(this.value)">');
- const imgs=elP('compareP').querySelectorAll('img');
- imgs[0].src=photos.at(-1).dataUrl;imgs[1].src=photos[0].dataUrl
-}
 function slideP(value){
  elP('compareP').lastChild.style.left=value+'%';
  elP('compareP').children[1].style.clipPath='inset(0 '+(100-value)+'% 0 0)';
@@ -149,7 +141,7 @@ function setupExtrasP(){
    recapP(Math.min(0,Number(dialog.dataset.offset)+(dx>0?-1:1)));
  };
 
- const themes={pink:'Бордо',rose:'Роза',black:'Графит',blue:'Сапфир',purple:'Сирень',green:'Шалфей',peach:'Персик',coffee:'Мокко'};
+ const themes={pink:'Бордо',rose:'Роза',black:'Графит',blue:'Сапфир',purple:'Сирень',green:'Шалфей',peach:'Персик',coffee:'Мокко',lagoon:'Лагуна',plum:'Слива'};
  document.querySelectorAll('.theme-grid').forEach(grid=>{
   for(const [key,name] of Object.entries(themes)){
    const button=document.createElement('button');
@@ -162,7 +154,6 @@ function setupExtrasP(){
   }
  });
  elP('weightChart').insertAdjacentHTML('beforebegin','<select id="periodP" aria-label="Период графика" onchange="renderWeightChart()"><option value="0">Всё время</option><option value="7">7 дней</option><option value="30">30 дней</option><option value="365">Год</option></select>');
- elP('photoDiaryGrid').before(Object.assign(document.createElement('button'),{className:'btn-soft',textContent:'Сравнить фотографии',onclick:compareP}));
  elP('tab-meals').querySelector('.pageTitleP').insertAdjacentHTML('afterend','<div class="tools"><button onclick="openProductPickerModal()">＋ Еда</button><button onclick="recentP()">Недавние</button><button onclick="copyP()">Как вчера</button><button onclick="elP(\'mealTargetBadge\').scrollIntoView({block:\'center\'})">Меню ↓</button></div>');
 }
 function copyP(){
@@ -204,7 +195,7 @@ function arrangeP(){
 function preferencesP(){
  const p=state.profile;
  p.orderP??=[0,1,2,3];p.hiddenP??=[];
- sheetP('Главный экран',p.orderP.map((i,n)=>`<div class="flexp"><label><input type="checkbox" ${p.hiddenP.includes(i)?'':'checked'} onchange="toggleP(${i})"> ${widgetNamesP[i]}</label><button aria-label="Поднять" ${n?'':'disabled'} onclick="moveP(${n})">↑</button></div>`).join('')+`<label><input type="checkbox" ${p.hideForecast?'':'checked'} onchange="state.profile.hideForecast=!this.checked;renderAll()"> Прогноз на главной</label>`);
+ sheetP('Главный экран',p.orderP.map((i,n)=>`<div class="flexp" data-pos="${n}"><button class="dragLife" aria-label="Перетащить">☰</button><label><input type="checkbox" ${p.hiddenP.includes(i)?'':'checked'} onchange="toggleP(${i})"> ${widgetNamesP[i]}</label><button aria-label="Поднять" ${n?'':'disabled'} onclick="moveP(${n})">↑</button></div>`).join('')+`<label><input type="checkbox" ${p.hideForecast?'':'checked'} onchange="state.profile.hideForecast=!this.checked;renderAll()"> Прогноз на главной</label>`);
 }
 function toggleP(i){
  const p=state.profile;
@@ -214,10 +205,7 @@ function moveP(n){
  const a=state.profile.orderP;
  [a[n],a[n-1]]=[a[n-1],a[n]];renderAll();preferencesP()
 }
-function weekSummaryP(){
- const logs=Array.from({length:7},(_,i)=>state.dailyLogs[formatLocalDate(dateP(i-6))]||{});
- sheetP('Последние 7 дней',`<div class="panelp">Шаги · ${sumP(logs,'steps')}<br>Вода · ${sumP(logs,'water')} стак.<br>Дней с тренировками · ${logs.filter(x=>x.workout).length}<br>Дней с записями питания · ${logs.filter(x=>x.foods?.length).length}</div><button onclick="this.closest('dialog').close();goP('analytics')">Весь прогресс ›</button>`)
-}
+function weekSummaryP(){reportLife()}
 function recentP(){
  const seen=new Set(),recent=[];
  for(const d of Object.keys(state.dailyLogs).sort().reverse()){

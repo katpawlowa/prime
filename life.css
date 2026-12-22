@@ -1,0 +1,46 @@
+[data-theme=lagoon]{--primary:#196862;--primary-deep:#11544f;--light-ink:#477c79;--deep-ink:#163c3b;--chrome:#eaf4f1}
+[data-theme=plum]{--primary:#72385c;--primary-deep:#582143;--light-ink:#80526c;--deep-ink:#39182e;--chrome:#f8edf4}
+[data-t=lagoon]{--sample:#196862;--tone:#91cdc2}
+[data-t=plum]{--sample:#72385c;--tone:#dcaac4}
+.lifePanel,.lifeForm,.jarLife,.bodyLife div{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.lifePanel :is(p,h2,h3,figure){margin:0}
+.lifePanel label,#jarTarget label{display:block;font-size:15px;font-weight:650;min-width:0}
+.lifePanel :is(input:not([type=checkbox]),textarea,select),#jarTarget select{display:block;margin:5px 0;width:100%;min-width:0;max-width:100%;font-size:16px}
+.lifePanel input[type=checkbox]{width:21px;height:21px;vertical-align:middle}
+.lifeRow,.photosLife,.bodyLife{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.lifeRow>*{flex:1;min-width:0}
+.lifePanel button,.tools button.btn-soft{padding:9px 10px;line-height:1.35;white-space:normal}
+.lifePanel button,.entryLife{border-radius:16px;background:var(--chrome);font-size:15px}
+.lifePanel button.btn{background:var(--primary);color:white!important}
+.lifePanel table{font-size:14px;width:100%;border-collapse:collapse;text-align:left}
+.lifePanel :is(th,td){padding:9px 3px;border-bottom:1px solid var(--border)}
+.lifePanel progress{width:100%;accent-color:var(--primary)}
+.lifePanel output:empty,#kitchenStatus:empty{display:none}
+.photosLife figure{width:47%}
+.photosLife img,.jarLife img,.frameLife video{width:100%;border-radius:16px;max-height:48vh;object-fit:contain}
+.frameLife{position:relative}
+.frameLife img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.38}
+.lifePanel #compareP img{object-fit:contain;background:var(--card)}
+.bodyLife svg{width:26%;fill:var(--primary);opacity:.75}
+.bodyLife div{flex:1}
+.dragLife{touch-action:none}
+.noticeLife{position:fixed;top:15px;left:5%;width:90%;z-index:99999}
+#homeView{background-size:cover;background-position:center;border-radius:22px}
+#homeView[style*="url"]{background-blend-mode:soft-light;background-color:var(--chrome);padding:6px}
+:is(#homeAvatar,#navProfileIcon,#profileCardIcon) img{width:100%;height:100%;object-fit:cover;border-radius:50%;max-width:54px;max-height:54px}
+#navProfileIcon img{width:26px;height:26px}
+html[data-size=large]{font-size:18px!important;--read:16px}
+html[data-size=xl]{font-size:20px!important;--read:18px}
+html:is([data-size=large],[data-size=xl]) body :is(.tools button,.lifePanel label,.lifePanel button,.panelp small,.card p,.stat-sub,.mealp,.btn-soft,.btn,.lifePanel small,.lifePanel table,.card label){font-size:var(--read)!important;overflow-wrap:anywhere}
+.allergyLife{display:flex;flex-wrap:wrap;gap:8px}
+.lifePanel .allergyLife label{flex:1 0 135px;display:flex;align-items:center;gap:6px;min-height:38px}
+.lifePanel [hidden]{display:none!important}
+#actionsP>div.flexp button{width:44px;border-radius:50%}
+.lifePanel .lifeRow label.btn-soft{flex-basis:125px;padding:12px}
+.lifePanel .lifeRow label:has(select){flex-basis:130px}
+.lifePanel .lifeRow button{flex-basis:72px}
+.lifePanel .lifeRow b{flex-basis:110px}
+[data-theme=black] .lifePanel button{background:#373434}
+[data-theme=black] .lifePanel button.btn{background:#ebc88f;color:#242222!important}
+.bodyLife [data-key]{stroke:var(--card);stroke-width:3;cursor:pointer}
+.bodyLife .picked{fill:var(--card)}
