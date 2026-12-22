@@ -56,7 +56,7 @@ function homeP(plan){
  const list=foods.filter(x=>x.meal===m.key);
  return `<button class="mealp" onclick="pickP('${m.key}')">${icoP(({breakfast:'sun',lunch:'food',dinner:'moon'})[m.key]||'cup')}${m.label.slice(m.label.indexOf(' ')+1)}<small>${list.length?(count?sumP(list,'kcal')+' ккал':'Записано'):''}</small><i>${icoP('add')}</i></button>`}).join('');
  elP('homeView').innerHTML=`
- <div class="flexp"><div><div class="cap"><svg class="sealP" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27H6V22H12V17H18V12H22L26 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path fill="currentColor" d="M22 6L28 4V10ZM29 0L30 2L32 3L30 4L29 6L28 4L26 3L28 2Z"/></svg>ПРАЙМ <span>· ${now.toLocaleDateString('ru',{day:'numeric',month:'long'}).toUpperCase()}</span></div><h2 id="helloP"></h2></div><button class="roundp" aria-label="Сменить профиль" onclick="openAccountsModal()">${icoP('user')}</button></div>
+ <div class="flexp"><div><div class="cap"><svg class="sealP" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27H6V22H12V17H18V12H22L26 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path fill="currentColor" d="M22 6L28 4V10ZM29 0L30 2L32 3L30 4L29 6L28 4L26 3L28 2Z"/></svg>ПРАЙМ <span>· ${now.toLocaleDateString('ru',{day:'numeric',month:'long'}).toUpperCase()}</span></div><h2 id="helloP"></h2></div><button class="roundp" aria-label="Сменить профиль" onclick="openAccountsModal()"><span class="avatarMark" id="homeAvatar" aria-hidden="true"></span></button></div>
  <div class="weekp">${weekly}</div>
  ${count?`<section class="panelp"><svg class="silkP" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:16},(_,i)=>`<path d="M-5 ${20+i*4} C100 ${150-i*3} 270 ${-40+i*8} 405 ${80-i*4}"/>`).join('')}</svg><div class="flexp" style="margin-bottom:13px"><h3>Калории</h3><small>${total>plan.kcal?'Сверх цели':'Осталось'} ${Math.abs(plan.kcal-total)} ккал</small></div>
  <div class="flexp"><div class="gaugep"><svg viewBox="0 0 120 120" fill="none" stroke-width="9"><circle cx="60" cy="60" r="54" stroke="var(--border)"/><circle cx="60" cy="60" r="54" pathLength="100" stroke="var(--primary)" stroke-linecap="round" stroke-dasharray="${ratio(total,plan.kcal)} 100"/></svg><strong>${total}</strong><small>из ${plan.kcal} ккал</small></div><div class="macrosp">${stats}<small>БЖУ в граммах</small></div></div></section>`:''}
@@ -66,13 +66,21 @@ function homeP(plan){
  <div class="panelp"><div class="flexp"><h3>Шаги</h3>${Number(log.steps)} / ${Number(p.stepGoal)}</div>${bar(log.steps,p.stepGoal,'var(--primary)')}<div class="flexp"><button onclick="elP('stepsManualInput').focus()">Ввести шаги</button><button onclick="recapP(0)">Мой день</button></div></div>`;
  elP('helloP').textContent=(hour<5?'Доброй ночи':hour<12?'Доброе утро':hour<18?'Добрый день':'Добрый вечер')+', '+p.name+'!';
  elP('weightP').textContent=elP('statWeight').textContent;
+ syncAvatarP();
  arrangeP();
+}
+function syncAvatarP(){
+ const avatar=state.profile.avatar?.startsWith('👱')?'👱':state.profile.avatar||'🌸';
+ for(const id of ['navProfileIcon','homeAvatar','profileCardIcon']){
+  const mark=elP(id);
+  if(mark)mark.textContent=avatar;
+ }
 }
 function mountP(){
  elP('tab-dashboard').insertAdjacentHTML('afterbegin','<div id="homeView"></div>');
  elP('tab-meals').prepend(elP('calConsumedVal').closest('.card'));
- elP('tab-profile').insertAdjacentHTML('afterbegin','<div class="tools"><button onclick="goP(\'analytics\')">Прогресс</button><button id="navAdventBtn" onclick="goP(\'advent\')">Адвент</button><button onclick="openAccountsModal()">Аккаунты</button><span hidden id="navProfileIcon"></span></div>');
- elP('bottomNavContainer').innerHTML=navP.map(([id,i,l])=>l?`<button id="to-${id}" class="nav-btn ${id==='dashboard'?'active':''}" onclick="goP('${id}')">${icoP(i)}${l}</button>`:`<button class="addp" aria-label="Добавить" onclick="quickP()">${icoP(i)}</button>`).join('');
+ elP('tab-profile').insertAdjacentHTML('afterbegin','<div class="tools"><button onclick="goP(\'analytics\')">Прогресс</button><button id="navAdventBtn" onclick="goP(\'advent\')">Адвент</button><button onclick="openAccountsModal()">Аккаунты</button></div>');
+ elP('bottomNavContainer').innerHTML=navP.map(([id,i,l])=>l?`<button id="to-${id}" class="nav-btn ${id==='dashboard'?'active':''}" onclick="goP('${id}')">${id==='profile'?'<span class="avatarMark" id="navProfileIcon" aria-hidden="true"></span>':icoP(i)}${l}</button>`:`<button class="addp" aria-label="Добавить" onclick="quickP()">${icoP(i)}</button>`).join('');
  document.querySelector('[onchange*="handlePhotoUpload"]').id='uploadP';
  document.body.insertAdjacentHTML('beforeend','<dialog id="actionsP"><div class="flexp"><h3 id="panelTitle"></h3><button aria-label="Закрыть" onclick="this.closest(\'dialog\').close()">✕</button></div><div id="panelBody"></div></dialog>');
 }
@@ -124,7 +132,6 @@ function historyP(){
 }
 function setupExtrasP(){
  setupStepsP();
- document.querySelectorAll(".theme-pill").forEach(b=>b.style.setProperty("--swatch",b.style.backgroundColor));
  for(const [id,title] of Object.entries({meals:'Питание',profile:'Профиль',analytics:'Прогресс',roadmap:'Спорт',advent:'Адвент'})){
   const heading=document.createElement('h2');
   heading.className='pageTitleP';heading.textContent=title;
@@ -142,9 +149,16 @@ function setupExtrasP(){
    recapP(Math.min(0,Number(dialog.dataset.offset)+(dx>0?-1:1)));
  };
 
- document.querySelectorAll('.theme-grid').forEach(g=>{
-  for(const [k,name,color] of [['peach','Персик','#ba5732'],['coffee','Кофе','#88634b']]){
-   const b=document.createElement('button');b.textContent=name;b.dataset.t=k;b.className='theme-pill';b.style.background=color;b.style.setProperty("--swatch",color);b.onclick=()=>setTheme(k);g.append(b)
+ const themes={pink:'Бордо',rose:'Роза',black:'Графит',blue:'Сапфир',purple:'Сирень',green:'Шалфей',peach:'Персик',coffee:'Мокко'};
+ document.querySelectorAll('.theme-grid').forEach(grid=>{
+  for(const [key,name] of Object.entries(themes)){
+   const button=document.createElement('button');
+   button.type='button';
+   button.dataset.t=key;
+   button.textContent=name;
+   button.className='theme-pill';
+   button.onclick=()=>setTheme(key);
+   grid.append(button);
   }
  });
  elP('weightChart').insertAdjacentHTML('beforebegin','<select id="periodP" aria-label="Период графика" onchange="renderWeightChart()"><option value="0">Всё время</option><option value="7">7 дней</option><option value="30">30 дней</option><option value="365">Год</option></select>');

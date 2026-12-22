@@ -516,18 +516,6 @@
       padding: 10px;
       margin-bottom: 8px;
     }
-    .ex-svg-box {
-      width: 68px;
-      height: 68px;
-      min-width: 68px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-    }
-    .ex-svg-box svg { width: 100%; height: 100%; }
     .ex-info-title { font-size: 0.82rem; font-weight: 800; color: var(--primary-deep); margin-bottom: 2px; }
     .ex-info-desc { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
 
@@ -856,7 +844,7 @@
       .nav-btn { flex: auto; }
     }
   </style>
-<link rel="stylesheet" href="mobile.css?v=atelier2"></head>
+<link rel="stylesheet" href="mobile.css?v=poses1"></head>
 <body>
 <header>
   <div class="header-top">
@@ -1422,14 +1410,7 @@
       <div class="card-title">
         <span>Оформление</span>
       </div>
-      <div class="theme-grid" id="profileThemeGrid">
-        <button class="theme-pill" style="background:#69263e;" data-t="pink" onclick="setTheme('pink')">Бордо</button>
-        <button class="theme-pill" style="background:#ec4899;" data-t="rose" onclick="setTheme('rose')">Розовая</button>
-        <div class="theme-pill" style="background:#27272a; border:1px solid #52525b;" data-t="black" onclick="setTheme('black')">Графит</div>
-        <div class="theme-pill" style="background:#0284c7;" data-t="blue" onclick="setTheme('blue')">Синяя</div>
-        <div class="theme-pill" style="background:#9333ea;" data-t="purple" onclick="setTheme('purple')">Фиолет.</div>
-        <div class="theme-pill" style="background:#16a34a;" data-t="green" onclick="setTheme('green')">Зеленая</div>
-      </div>
+      <div class="theme-grid" id="profileThemeGrid"></div>
     </div>
 
     <div class="card">
@@ -1648,14 +1629,7 @@
 
     <div class="field">
       <label>Выбери тему оформления:</label>
-      <div class="theme-grid" id="onbThemeGrid">
-        <button class="theme-pill active" style="background:#69263e;" data-t="pink" onclick="setTheme('pink')">Бордо</button>
-        <button class="theme-pill" style="background:#ec4899;" data-t="rose" onclick="setTheme('rose')">Розовая</button>
-        <div class="theme-pill" style="background:#27272a; border:1px solid #52525b;" data-t="black" onclick="setTheme('black')">Графит</div>
-        <div class="theme-pill" style="background:#0284c7;" data-t="blue" onclick="setTheme('blue')">Синяя</div>
-        <div class="theme-pill" style="background:#9333ea;" data-t="purple" onclick="setTheme('purple')">Фиолет.</div>
-        <div class="theme-pill" style="background:#16a34a;" data-t="green" onclick="setTheme('green')">Зеленая</div>
-      </div>
+      <div class="theme-grid" id="onbThemeGrid"></div>
     </div>
 
     <div class="field">
@@ -2068,6 +2042,7 @@
 </div>
 
 <script>
+  const AVATAR_LABELS = ['Цветок','Перо','Корона','Кот','Собака','Кристалл','Солнце','Луна','Птица','Горы','Якорь','Бицепс'];
   const AVATAR_OPTIONS = ["🌸", "🦋", "👑", "🐱", "🦊", "🦄", "👩", "👱", "🧕", "👨", "🧔", "💪"];
 
   function showAppAlert(title, text) {
@@ -2079,33 +2054,31 @@
     document.getElementById('appAlertModal').classList.remove('open');
   }
 
-  function getExSvg(pose) {
-    const c = 'var(--primary)';
-    const c2 = 'var(--primary-deep)';
-    const mat = 'var(--primary-soft)';
-    const poses = {
-      breath: `<svg viewBox="0 0 80 80"><circle cx="40" cy="20" r="7" fill="${c}"/><path d="M26 48 Q40 28 54 48 L50 66 L30 66 Z" fill="${c}" opacity="0.85"/><path d="M20 38 Q12 24 24 18" stroke="${c2}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 38 Q68 24 56 18" stroke="${c2}" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
-      catcow: `<svg viewBox="0 0 80 80"><line x1="10" y1="64" x2="70" y2="64" stroke="${mat}" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="40" r="6" fill="${c}"/><path d="M24 44 Q42 26 55 42" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="25" y1="44" x2="25" y2="62" stroke="${c2}" stroke-width="4" stroke-linecap="round"/><line x1="52" y1="43" x2="52" y2="62" stroke="${c2}" stroke-width="4" stroke-linecap="round"/></svg>`,
-      bridge: `<svg viewBox="0 0 80 80"><line x1="8" y1="64" x2="72" y2="64" stroke="${mat}" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="56" r="6" fill="${c}"/><path d="M24 58 L44 38 L58 60" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 30 L44 22 L48 30" stroke="${c2}" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
-      sideleg: `<svg viewBox="0 0 80 80"><line x1="8" y1="64" x2="72" y2="64" stroke="${mat}" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="54" r="6" fill="${c}"/><line x1="24" y1="56" x2="46" y2="56" stroke="${c}" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="56" x2="68" y2="58" stroke="${c2}" stroke-width="4" stroke-linecap="round"/><line x1="46" y1="55" x2="66" y2="32" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/></svg>`,
-      stretch: `<svg viewBox="0 0 80 80"><line x1="10" y1="64" x2="70" y2="64" stroke="${mat}" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="46" r="6" fill="${c}"/><path d="M22 60 Q32 42 47 46" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="48" y1="48" x2="64" y2="60" stroke="${c2}" stroke-width="4" stroke-linecap="round"/></svg>`,
-      bounce: `<svg viewBox="0 0 80 80"><circle cx="40" cy="18" r="6.5" fill="${c}"/><line x1="40" y1="26" x2="40" y2="46" stroke="${c}" stroke-width="6" stroke-linecap="round"/><line x1="40" y1="32" x2="26" y2="42" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="32" x2="54" y2="42" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/><line x1="36" y1="46" x2="34" y2="64" stroke="${c2}" stroke-width="4" stroke-linecap="round"/><line x1="44" y1="46" x2="46" y2="64" stroke="${c2}" stroke-width="4" stroke-linecap="round"/></svg>`,
-      neck: `<svg viewBox="0 0 80 80"><circle cx="44" cy="22" r="7" fill="${c}"/><path d="M28 56 Q40 32 52 56 Z" fill="${c}"/><path d="M32 16 A12 12 0 0 1 52 16" stroke="${c2}" stroke-width="2.5" fill="none" stroke-dasharray="3 2"/></svg>`,
-      sidebend: `<svg viewBox="0 0 80 80"><circle cx="48" cy="20" r="6.5" fill="${c}"/><path d="M40 48 Q42 34 46 27" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M44 29 Q32 14 24 22" stroke="${c2}" stroke-width="3.5" fill="none" stroke-linecap="round"/><line x1="38" y1="48" x2="32" y2="66" stroke="${c2}" stroke-width="4" stroke-linecap="round"/><line x1="42" y1="48" x2="48" y2="66" stroke="${c2}" stroke-width="4" stroke-linecap="round"/></svg>`,
-      hiprot: `<svg viewBox="0 0 80 80"><circle cx="40" cy="18" r="6.5" fill="${c}"/><line x1="40" y1="26" x2="40" y2="45" stroke="${c}" stroke-width="6" stroke-linecap="round"/><ellipse cx="40" cy="45" rx="14" ry="5" stroke="${c2}" stroke-width="2.5" fill="none"/><line x1="35" y1="46" x2="33" y2="66" stroke="${c2}" stroke-width="4" stroke-linecap="round"/><line x1="45" y1="46" x2="47" y2="66" stroke="${c2}" stroke-width="4" stroke-linecap="round"/></svg>`,
-      inhale: `<svg viewBox="0 0 80 80"><circle cx="40" cy="22" r="6.5" fill="${c}"/><line x1="40" y1="30" x2="40" y2="48" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M36 32 L24 14" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/><path d="M44 32 L56 14" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/><line x1="37" y1="48" x2="37" y2="66" stroke="${c2}" stroke-width="4" stroke-linecap="round"/><line x1="43" y1="48" x2="43" y2="66" stroke="${c2}" stroke-width="4" stroke-linecap="round"/></svg>`,
-      march: `<svg viewBox="0 0 80 80"><circle cx="40" cy="18" r="6.5" fill="${c}"/><line x1="40" y1="26" x2="40" y2="45" stroke="${c}" stroke-width="6" stroke-linecap="round"/><line x1="40" y1="30" x2="28" y2="38" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="30" x2="52" y2="24" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/><line x1="38" y1="45" x2="36" y2="66" stroke="${c2}" stroke-width="4" stroke-linecap="round"/><path d="M42 45 L54 45 L54 60" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      squat: `<svg viewBox="0 0 80 80"><circle cx="44" cy="24" r="6.5" fill="${c}"/><line x1="42" y1="32" x2="34" y2="48" stroke="${c}" stroke-width="6" stroke-linecap="round"/><line x1="41" y1="34" x2="58" y2="34" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/><path d="M34 48 L50 50 L48 66" stroke="${c2}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      pushup: `<svg viewBox="0 0 80 80"><line x1="10" y1="64" x2="70" y2="64" stroke="${mat}" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="34" r="6" fill="${c}"/><line x1="22" y1="60" x2="53" y2="38" stroke="${c}" stroke-width="6" stroke-linecap="round"/><line x1="52" y1="40" x2="54" y2="62" stroke="${c2}" stroke-width="4" stroke-linecap="round"/></svg>`,
-      lunge: `<svg viewBox="0 0 80 80"><circle cx="42" cy="20" r="6.5" fill="${c}"/><line x1="42" y1="28" x2="42" y2="46" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M42 46 L56 48 L56 66" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 46 L26 58 L18 58" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      plank: `<svg viewBox="0 0 80 80"><line x1="8" y1="64" x2="72" y2="64" stroke="${mat}" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="44" r="5.5" fill="${c}"/><line x1="16" y1="58" x2="56" y2="46" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M55 47 L55 60 L62 60" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-    };
-    return poses[pose] || poses.inhale;
+  function exerciseTile(pose) {
+    const poses = ['breath','catcow','bridge','sideleg','stretch','bounce','neck','sidebend','hiprot','inhale','march','squat','pushup','lunge','plank'];
+    const index = poses.indexOf(pose);
+    // Each row has a slightly different baseline in the illustrated sheet.
+    const row = Math.floor(index / 3);
+    const top = pose === "stretch" ? 404 : pose === "sideleg" ? 366 : [0,322,650,979,1324][row];
+    const height = pose === "stretch" ? 248 : pose === "sideleg" ? 274 : [320,322,325,342,295][row];
+    const x = [0,324,644][index%3];
+    return `<button class="poseTile" aria-label="Увеличить иллюстрацию" onclick="showExercise(this)">
+      <span style="aspect-ratio:324/${height};background-size:${971/324*100}% ${1619/height*100}%;background-position:${x/647*100}% ${top/(1619-height)*100}%"></span>
+    </button>`;
+  }
+
+  function showExercise(button) {
+    const card = button.closest('.ex-item-card');
+    sheetP(card.querySelector('.ex-info-title').textContent,'');
+    const pose = button.firstElementChild.cloneNode(true);
+    pose.className = 'largePose';
+    const info = card.querySelector('.ex-info-desc').cloneNode(true);
+    elP('panelBody').append(pose,info);
   }
 
   const WORKOUT_PRESETS = [
     {
-      title: "🧘‍♀ Мягкий пилатес и осанка (15 минут)",
+      title: "Мягкий пилатес и осанка (15 минут)",
       minutes: 15,
       exercises: [
         { pose: "breath", name: "Дыхание ребрами и круги плечами (2 мин)", desc: "Сядь ровно, раскрывай грудную клетку на глубоком вдохе и мягко опускай плечи." },
@@ -2116,7 +2089,7 @@
       ]
     },
     {
-      title: "🌿 Утренняя зарядка и лимфодренаж (10 минут)",
+      title: "Утренняя зарядка и лимфодренаж (10 минут)",
       minutes: 10,
       exercises: [
         { pose: "bounce", name: "Лимфодренажные пружинки (2 мин)", desc: "Легкие перекаты с пятки на носок без отрыва стоп от пола." },
@@ -2127,7 +2100,7 @@
       ]
     },
     {
-      title: "💪 Легкое фулбоди без прыжков (20 минут)",
+      title: "Лёгкое фулбоди без прыжков (20 минут)",
       minutes: 20,
       exercises: [
         { pose: "march", name: "Шаги на месте с высоким коленом (3 мин)", desc: "Активная разминка с работой рук для разогрева всего тела." },
@@ -2562,10 +2535,11 @@ appStore.activeUserId = uid;
     if (onbGrid) {
       onbGrid.innerHTML = '';
       AVATAR_OPTIONS.forEach(ico => {
-        const div = document.createElement('div');
+        const div = document.createElement('button');
         div.className = 'avatar-pill' + (onbSelectedAvatar === ico ? ' active' : '');
         div.textContent = ico;
-        div.setAttribute('aria-label', 'Аватар ' + (AVATAR_OPTIONS.indexOf(ico)+1));
+        div.setAttribute('aria-pressed',div.classList.contains('active'));
+        div.setAttribute('aria-label', AVATAR_LABELS[AVATAR_OPTIONS.indexOf(ico)]);
         div.onclick = () => { onbSelectedAvatar = ico; renderAvatarGrids(); };
         onbGrid.appendChild(div);
       });
@@ -2575,11 +2549,12 @@ appStore.activeUserId = uid;
       const currentAv = state.profile.avatar?.startsWith('👱') ? '👱' : state.profile.avatar || '🌸';
       profGrid.innerHTML = '';
       AVATAR_OPTIONS.forEach(ico => {
-        const div = document.createElement('div');
+        const div = document.createElement('button');
         div.className = 'avatar-pill' + (currentAv === ico ? ' active' : '');
         div.textContent = ico;
-        div.setAttribute('aria-label', 'Аватар ' + (AVATAR_OPTIONS.indexOf(ico)+1));
-        div.onclick = () => { state.profile.avatar = ico; saveState(); renderAll(); };
+        div.setAttribute('aria-pressed',div.classList.contains('active'));
+        div.setAttribute('aria-label', AVATAR_LABELS[AVATAR_OPTIONS.indexOf(ico)]);
+        div.onclick = () => { state.profile.avatar = ico; saveState(); syncAvatarP(); renderAvatarGrids(); };
         profGrid.appendChild(div);
       });
     }
@@ -2591,10 +2566,12 @@ appStore.activeUserId = uid;
     document.documentElement.setAttribute('data-theme', themeName);
     document.body.setAttribute('data-theme', themeName);
     document.body.dataset.look = themeName === 'black' ? 'tech' : themeName === 'purple' ? 'life' : 'soft';
-    const colors = { peach:'#ba5732',coffee:'#88634b',pink: '#f8f5ef', rose: '#ec4899', black: '#181819', blue: '#0284c7', purple: '#9333ea', green: '#16a34a' };
-    document.getElementById('metaThemeColor').setAttribute('content', colors[themeName] || '#ec4899');
+    const background = getComputedStyle(document.body).getPropertyValue('--chrome').trim();
+    document.getElementById('metaThemeColor').content = background || '#f8f5ef';
     document.querySelectorAll('.theme-pill').forEach(p => {
-      p.classList.toggle('active', p.getAttribute('data-t') === themeName);
+      const selected = p.dataset.t === themeName;
+      p.classList.toggle('active', selected);
+      p.setAttribute('aria-pressed',selected);
     });
     saveState();
     if (state.onboarded) renderAllCharts();
@@ -3062,7 +3039,7 @@ appStore.activeUserId = uid;
       p.age = calcAgeFromBirthDate(p.birthDate, p.age);
     }
 
-    document.getElementById('navProfileIcon').textContent = p.avatar;
+    syncAvatarP();
     document.getElementById('profileCardIcon').textContent = p.avatar;
 
     const adventNavBtn = document.getElementById('navAdventBtn');
@@ -4235,7 +4212,7 @@ function ensureUserCloudKey() {
     preset.exercises.forEach(ex => {
       exHtml += `
         <div class="ex-item-card">
-          <div class="ex-svg-box">${getExSvg(ex.pose)}</div>
+          ${exerciseTile(ex.pose)}
           <div>
             <div class="ex-info-title">${ex.name}</div>
             <div class="ex-info-desc">${ex.desc}</div>
@@ -6084,7 +6061,7 @@ list.innerHTML = favs.map((f, i) => `
     }
   }
 
-</script><script src="mobile.js?v=stairs"></script><script>
+</script><script src="mobile.js?v=poses1"></script><script>
   mountP();
   setupExtrasP();
   renderAll();
