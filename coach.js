@@ -184,6 +184,12 @@ function leaveCoach(){
  if(!guided.paused)pauseCoach();
  if(guided&&confirm('Завершить занятие? В истории останется фактическое время.'))endCoach();
 }
+// Approximate active METs for the courseNames order. Recovery uses 1.5 MET.
+function timedCalories(id,hard,active,rest){
+ const met=[3.3,3.5,6,2.5,4,3.8,2.3,2.5,5,4,3.5][id]??3.5;
+ const weight=state.history.at(-1)?.weight||state.profile.startWeight||70;
+ return Math.round((active*met*(hard?1.2:1)+rest*1.5)*3.5*weight/12000);
+}
 function endCoach(){
  const g=guided;if(!g)return;
  clearInterval(g.timer);guided=null;
@@ -195,17 +201,18 @@ function endCoach(){
  const total=g.phases.filter(x=>!x.rest).length;
  const complete=g.done===total;
  if(g.owner!==appStore.activeUserId){dlg.close();return}
+ const kcal=timedCalories(g.id,g.hard,active,rest);
  if(active){
   const log=ensureTodayLog();
-  (log.guided??=[]).push({id:g.id,hard:g.hard,active,rest,complete,done:g.done,total});
-  if(complete)log.workout=true;
+  if(complete)markSportDone(log);
+  (log.guided??=[]).push({id:g.id,hard:g.hard,active,rest,complete,done:g.done,total,kcal});
   saveState();renderAll();
  }
  dlg.innerHTML=`<div class="resultCoach"><div class="cap">${courseNames[g.id]}</div>
  <h2>${complete?'Тренировка завершена':'Итоги занятия'}</h2>
  <strong>${fmtClock(active+rest)}</strong>
- <p>Движение · ${fmtClock(active)}<br>Отдых · ${fmtClock(rest)}<br>Рабочие интервалы · ${g.done} из ${total}</p>
- <p>${complete?'Тренировка засчитана в цели дня.':active?'Сохранено как частичное занятие.':'В дневнике нет новой записи.'}</p>
+ <p>${active?`Расход · ≈ ${kcal} ккал<br>`:''}Движение · ${fmtClock(active)}<br>Отдых · ${fmtClock(rest)}<br>Рабочие интервалы · ${g.done} из ${total}</p>
+ <p>${complete?'Тренировка засчитана в цели дня.':active?'Расход учтён. Занятие сохранено как частичное.':'В дневнике нет новой записи.'}</p>
  <button onclick="elP('coach').close()">Готово</button></div>`;
 }
 
@@ -292,22 +299,29 @@ function renderTraining(){
  const rows=Object.entries(state.dailyLogs).sort(([a],[b])=>b.localeCompare(a));
  const history=rows.flatMap(([date,l])=>[
   ...(l.sportLogs||[]).map((x,i)=>({manual:true,x,date,i})).reverse(),
-  ...(l.guided||[]).map(x=>({x,date})).reverse()
+  ...(l.guided||[]).map((x,i)=>({x,date,i})).reverse()
  ]);
  const list=elP('sessionList');
  list.textContent=history.length?'':'Здесь появятся твои тренировки.';
- for(const {manual,x,date,i} of history.slice(0,Math.max(15,ensureTodayLog().sportLogs?.length||0))){
+ let shown=0;
+ function moreSessions(){
+  list.querySelector('.moreSessions')?.remove();
+  for(const {manual,x,date,i} of history.slice(shown,shown+15)){
   const row=document.createElement('div'),text=document.createElement('span');
   text.textContent=(date===getTodayStr()?'Сегодня':shortDate(date))+' · '+(manual?
    x.name+' · '+x.duration+' мин · ≈ '+x.kcal+' ккал':
-   (courseNames[x.id]||'Занятие')+' · '+(x.hard?'сложный':'лёгкий')+' · '+fmtClock(x.active+x.rest)+(x.complete?' ✓':' (частично)'));
+   (courseNames[x.id]||'Занятие')+' · '+(x.hard?'сложный':'лёгкий')+' · '+fmtClock(x.active+x.rest)+(x.kcal!=null?' · ≈ '+x.kcal+' ккал':'')+(x.complete?' ✓':' (частично)'));
   row.append(text);
-  if(manual&&date===getTodayStr()){
-   const del=document.createElement('button');del.className='btn-soft';del.textContent='×';
-   del.setAttribute('aria-label','Удалить '+x.name);del.onclick=()=>deleteSportWorkoutLog(i);row.append(del);
+  const del=document.createElement('button');del.className='btn-soft';del.textContent='×';
+  del.setAttribute('aria-label','Удалить '+(manual?x.name:courseNames[x.id]));del.onclick=()=>removeSession(date,manual,i);
+  row.append(del);list.append(row);
   }
-  list.append(row)
+  shown+=15;
+  if(shown<history.length){
+   const more=document.createElement('button');more.className='btn-soft moreSessions';more.textContent='Показать ещё';more.onclick=moreSessions;list.append(more)
+  }
  }
+ moreSessions();
  renderAwards(rows,pref);
 }
 function renderAwards(rows,pref){

@@ -844,7 +844,7 @@
       .nav-btn { flex: auto; }
     }
   </style>
-<link rel="stylesheet" href="mobile.css?v=flow2"><link rel="stylesheet" href="life.css?v=flow2"></head>
+<link rel="stylesheet" href="mobile.css?v=prime3"><link rel="stylesheet" href="life.css?v=prime3"></head>
 <body>
 <header>
   <div class="header-top">
@@ -953,6 +953,7 @@
         </div>
       </div>
 
+      <p id="sportEnergy"></p>
       <div class="macro-bars">
         <div class="macro-item">
           <div style="color:var(--muted); font-weight:700;">Белки</div>
@@ -5323,9 +5324,8 @@ function addSportWorkoutLog() {
 
   const todayLog = ensureTodayLog();
   if (!todayLog.sportLogs) todayLog.sportLogs = [];
-  if(!todayLog.sportLogs.length)todayLog.beforeSport=!!todayLog.workout;
+  markSportDone(todayLog);
   todayLog.sportLogs.push({ name: actName, duration: dur, kcal: burned });
-  todayLog.workout = true;
   saveState();
   renderAll();
   elP('manualSport').open=false;
@@ -5333,20 +5333,28 @@ function addSportWorkoutLog() {
   elP('sportHistory').scrollIntoView({block:'nearest'});
 }
 
-function deleteSportWorkoutLog(idx) {
-  const todayLog = ensureTodayLog();
-  if (todayLog.sportLogs) {
-    todayLog.sportLogs.splice(idx, 1);
-    if(!todayLog.sportLogs.length && todayLog.beforeSport===false && !todayLog.guided?.some(x=>x.complete))todayLog.workout=false;
-    saveState();
-    renderAll();
-  }
+function markSportDone(log){
+  if(!log.sportLogs?.length&&!log.guided?.some(x=>x.complete))log.beforeSport=!!log.workout;
+  log.workout=true;
+}
+
+function removeSession(date,manual,i){
+  const log=state.dailyLogs[date],items=manual?log?.sportLogs:log?.guided;
+  const item=items?.[i];
+  if(!item||!confirm('Удалить «'+(manual?item.name:courseNames[item.id])+'» за '+shortDate(date)+'? Расход за день изменится.'))return;
+  items.splice(i,1);
+  if(manual||item.complete)log.workout=!!(log.beforeSport||log.sportLogs?.length||log.guided?.some(x=>x.complete));
+  saveState();renderAll();
+}
+
+function sportCalories(log){
+  return sumP(log.sportLogs||[],'kcal')+sumP(log.guided||[],'kcal');
 }
 
 function renderSportAndEnergyBalance(sumEatenKcal) {
   updateSportBurnPreview();
   const todayLog = ensureTodayLog();
-  const sLogs = todayLog.sportLogs || [];
+
 
   // 1. Расчет базового расхода организма (BMR * бытовая активность 1.2)
   const p = state.profile || {};
@@ -5360,7 +5368,8 @@ function renderSportAndEnergyBalance(sumEatenKcal) {
 
   // 2. Расход на шаги и спорт за сегодня
   const stepBurn = Math.round((todayLog.steps || 0) * 0.04);
-  const sportBurn = sLogs.reduce((acc, x) => acc + (x.kcal || 0), 0);
+  const sportBurn = sportCalories(todayLog);
+  elP('sportEnergy').textContent='Из общего расхода на тренировки · ≈ '+sportBurn+' ккал';
   const totalBodyBurn = baseBodyBurn + stepBurn + sportBurn;
 
   // 3. Чистый баланс (Съедено минус Полный расход организма)
@@ -5960,7 +5969,7 @@ list.innerHTML = favs.map((f, i) => `
     portionLife();
   }
 
-</script><script src="mobile.js?v=flow2"></script><script src="coach.js?v=flow2"></script><script src="life.js?v=flow2"></script><script src="kitchen.js?v=flow2"></script><script src="gallery.js?v=flow2"></script><script src="settings.js?v=flow2"></script><script>
+</script><script src="mobile.js?v=prime3"></script><script src="coach.js?v=prime3"></script><script src="life.js?v=prime3"></script><script src="kitchen.js?v=prime3"></script><script src="gallery.js?v=prime3"></script><script src="settings.js?v=prime3"></script><script>
   mountP();
   setupExtrasP();
   mountTraining();

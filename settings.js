@@ -29,7 +29,7 @@ function renderLife(){
  renderJars();
  document.documentElement.dataset.size=l.size||'normal';
  home.style.backgroundImage='';if(l.wall)loadMedia('wall',home);
- home.insertAdjacentHTML('beforeend','<div style="order:5" class="tools">'+lifeBtn('Самочувствие','wellnessLife()')+lifeBtn(balance+' праймов','rewardLife()')+'</div>')
+ home.insertAdjacentHTML('beforeend','<div style="order:5" class="tools">'+lifeBtn('Самочувствие','wellnessLife()')+lifeBtn(primeLabel(balance),'rewardLife()')+'</div>')
 }
 function settingsLife(){
  const l=life();

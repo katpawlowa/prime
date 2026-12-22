@@ -67,3 +67,17 @@ html:is([data-size=large],[data-size=xl]) body :is(.tools button,.lifePanel labe
 #actionsP .lifePanel input:not([type=checkbox]){width:100%}
 #actionsP .lifePanel input[type=file]{overflow:hidden}
 .tools button.btn-soft{flex:1 1 auto;overflow-wrap:normal!important}
+.rewardInfo summary{cursor:pointer;color:var(--primary-deep);padding:10px 0;font-weight:700}
+.rewardList>div{display:flex;align-items:center;gap:6px;border-top:1px solid var(--border);padding:12px 0}
+.rewardList span{flex:1;min-width:0;font-weight:700}
+.rewardList small{display:block;margin-top:4px}
+.lifePanel .rewardList button{padding:6px;max-width:35%;font-size:14px}
+.lifePanel .rewardList button:disabled{background:transparent;color:var(--muted)!important;font-size:13px}
+#actionsP .rewardList button[aria-label]{flex:0 0 44px;background:transparent;font-size:21px}
+#sportEnergy{font-size:14px;color:var(--muted);margin:0 0 14px}
+@media(max-width:370px){
+ .rewardList>div{flex-wrap:wrap}
+ .rewardList span{flex-basis:100%}
+ #actionsP .rewardList button{max-width:100%}
+ .rewardList button[aria-label]{margin-left:auto}
+}
