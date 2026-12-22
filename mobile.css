@@ -76,3 +76,30 @@ body[data-look=life]{--bg-grad:radial-gradient(ellipse at 90% 0,#ffe0b9,transpar
  #cycleSelectorRow{flex-direction:column}
  #cycleSelectorRow button{white-space:normal;width:100%;overflow-wrap:anywhere}
 }
+
+#savingsLogList,#ppmFavoritesList {
+  max-height: min(36dvh, 214px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+}
+#savingsLogList:empty {display:none}
+#savingsLogList .saving-log-item,.ppmFavorite {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:8px; margin:0; border:0; border-radius:0; padding:8px 10px;
+  font-size:14px;
+}
+#savingsLogList .saving-log-item + div,.ppmFavorite + .ppmFavorite {border-top:1px solid var(--border)}
+.saving-log-item > div:first-child,.ppmFavorite > div {min-width:0;overflow-wrap:anywhere}
+#savingsLogList .row {flex:none;flex-wrap:nowrap;white-space:nowrap;margin:0}
+#savingsLogList button,.ppmFavorite button {min-width:44px}
+.ppmTabs {display:grid;grid-template-columns: .8fr 1.35fr 1.1fr;gap:4px;margin-bottom:10px}
+.ppmTabs button.btn-soft {padding:4px 1px;min-width:0;font-size:clamp(12px,3.55vw,15px)!important}
+.ppmTabs [aria-pressed=true] {background:var(--primary);color:white}
+#ppmFavoritesList {max-height:min(42dvh,340px)}
+#ppmFavoritesList small {display:block;color:var(--muted);font-size:13px}
+#ppmFavoritesList p {padding:12px;font-size:14px}
+#ppmPaneFavorites input {margin-bottom:8px}
+#ppmCartList > div > div:first-child {min-width:0;overflow-wrap:anywhere}

@@ -1109,7 +1109,7 @@
         <button class="btn" onclick="addCustomSaving()">+ В копилку</button>
       </div>
 
-      <div id="savingsLogList"></div>
+      <div id="savingsLogList" role="region" aria-label="История накоплений" tabindex="0"></div>
     </div>
 
     <!-- Measurements -->
@@ -2005,10 +2005,15 @@
       <button class="btn-soft" onclick="openProductModal()">+ Новый</button>
     </div>
 
-    <!-- Переключатель вкладок внутри окна -->
-    <div class="row" style="margin-bottom:10px; gap:6px;">
-      <button type="button" class="btn-soft" id="ppmTabSearchBtn" style="flex:1; background:var(--primary); color:#fff;" onclick="switchPpmTab('search')">🔍 Поиск</button>
-      <button type="button" class="btn-soft" id="ppmTabCartBtn" style="flex:1;" onclick="switchPpmTab('cart')">🛒 Выбранные (0)</button>
+    <div class="ppmTabs">
+      <button class="btn-soft" id="ppmTabSearchBtn" onclick="switchPpmTab('search')">Поиск</button>
+      <button class="btn-soft" id="ppmTabFavoritesBtn" onclick="switchPpmTab('favorites')">Избранное</button>
+      <button class="btn-soft" id="ppmTabCartBtn" onclick="switchPpmTab('cart')">Список (0)</button>
+    </div>
+    <div id="ppmPaneFavorites" hidden>
+      <input id="ppmFavoriteFilter" type="search" placeholder="Найти в избранном" oninput="renderPpmFavorites()">
+      <div id="ppmFavoritesList"></div>
+      <small id="ppmFavoriteStatus" role="status"></small>
     </div>
 
     <!-- Вкладка 1: Поиск и подбор -->
@@ -4137,6 +4142,7 @@ function ensureUserCloudKey() {
     state.savingsLogs.push({ date: getTodayStr(), item, amount });
     saveState();
     renderSavings();
+    document.getElementById('savingsLogList').scrollTop = 0;
   }
 
   function addCustomSaving() {
@@ -4152,6 +4158,7 @@ function ensureUserCloudKey() {
     document.getElementById('savingAmountInput').value = '';
     saveState();
     renderSavings();
+    document.getElementById('savingsLogList').scrollTop = 0;
   }
 
   function deleteSaving(idx) {
@@ -4191,23 +4198,22 @@ function ensureUserCloudKey() {
 
     const listEl = document.getElementById('savingsLogList');
     if (!listEl) return;
-    listEl.innerHTML = '';
-    const recent = state.savingsLogs.map((e, idx) => ({ ...e, idx })).slice(-5).reverse();
-    recent.forEach(entry => {
+    const scroll = listEl.scrollTop;
+    listEl.replaceChildren();
+    state.savingsLogs.forEach((entry, idx) => {
       const row = document.createElement('div');
       row.className = 'saving-log-item';
-      row.innerHTML = `
-        <div>
-          <strong>${entry.item}</strong>
-          <div style="font-size:0.68rem; color:var(--muted);">${entry.date}</div>
-        </div>
-        <div class="row">
-          <strong style="color:var(--success);">+${entry.amount.toLocaleString('ru-RU')} ₽</strong>
-          <button class="btn-soft" style="padding:3px 7px; min-height:26px; font-size:0.7rem;" onclick="deleteSaving(${entry.idx})">✕</button>
-        </div>
-      `;
-      listEl.appendChild(row);
+      row.innerHTML = '<div><strong></strong><div style="font-size:13px;color:var(--muted)"></div></div>' +
+        '<div class="row"><strong style="color:var(--success)"></strong><button class="btn-soft">✕</button></div>';
+      const [info, actions] = row.children;
+      info.firstChild.textContent = entry.item;
+      info.lastChild.textContent = entry.date;
+      actions.firstChild.textContent = '+' + entry.amount.toLocaleString('ru-RU') + ' ₽';
+      actions.lastChild.setAttribute('aria-label', 'Удалить запись ' + entry.item);
+      actions.lastChild.onclick = () => deleteSaving(idx);
+      listEl.prepend(row);
     });
+    listEl.scrollTop = scroll;
   }
 
   function selectWorkoutPreset(idx) {
@@ -5631,32 +5637,61 @@ list.innerHTML = favs.map((f, i) => `
   }
 
   function switchPpmTab(tabName) {
-    const isSearch = tabName === 'search';
-    document.getElementById('ppmPaneSearch').style.display = isSearch ? 'block' : 'none';
-    document.getElementById('ppmPaneCart').style.display = isSearch ? 'none' : 'block';
+    for (const name of ['Search','Favorites','Cart']) {
+      const active = name.toLowerCase() === tabName;
+      const pane = document.getElementById('ppmPane' + name);
+      pane.hidden = !active;
+      pane.style.display = active ? 'block' : 'none';
+      document.getElementById('ppmTab' + name + 'Btn').setAttribute('aria-pressed',active);
+    }
+    if (tabName === 'cart') renderPpmCart();
+    if (tabName === 'favorites') renderPpmFavorites();
+  }
 
-    const btnS = document.getElementById('ppmTabSearchBtn');
-    const btnC = document.getElementById('ppmTabCartBtn');
-    if (btnS) {
-      btnS.style.background = isSearch ? 'var(--primary)' : '';
-      btnS.style.color = isSearch ? '#fff' : '';
+  function renderPpmFavorites() {
+    const list = document.getElementById('ppmFavoritesList');
+    const status = document.getElementById('ppmFavoriteStatus');
+    const filter = document.getElementById('ppmFavoriteFilter').value.trim().toLowerCase();
+    list.replaceChildren();
+    status.textContent = '';
+    const ids = new Set(state.favoriteIds || []);
+    const recipes = Object.values(getFullRecipesDB()).flat().filter(x => ids.has(x.id));
+    const portions = state.favoritePortions || [];
+    for (const item of [...portions, ...recipes]) {
+      if (!item.name.toLowerCase().includes(filter)) continue;
+      const row = document.createElement('div');
+      row.className = 'ppmFavorite';
+      row.innerHTML = '<div><strong></strong><small></small></div><button class="btn-soft">＋</button>';
+      const portionText = item.portionText || (item.grams ? item.grams + ' г' : '1 порция');
+      row.querySelector('strong').textContent = item.name;
+      row.querySelector('small').textContent = portionText + ' · ' + item.kcal + ' ккал';
+      const add = row.querySelector('button');
+      add.setAttribute('aria-label','Добавить ' + item.name);
+      add.onclick = () => {
+        ppmCartItems.push({name:item.name, grams:item.grams ?? null, portionText,
+          kcal:Number(item.kcal), p:Number(item.p||0), f:Number(item.f||0), c:Number(item.c||0)});
+        updatePpmCartBadges();
+        status.textContent = 'В списке · ' + item.name;
+      };
+      list.append(row);
     }
-    if (btnC) {
-      btnC.style.background = !isSearch ? 'var(--primary)' : '';
-      btnC.style.color = !isSearch ? '#fff' : '';
+    if (!list.childElementCount) {
+      list.innerHTML = '<p></p>';
+      list.firstChild.textContent = filter ? 'Ничего не найдено' :
+        'Здесь появятся сохранённые порции и рецепты. Выбери продукт в поиске и нажми «⭐ Избр.».';
     }
-    if (!isSearch) renderPpmCart();
   }
 
   function updatePpmCartBadges() {
     const cnt = ppmCartItems.length;
     const btnC = document.getElementById('ppmTabCartBtn');
     const commitBtn = document.getElementById('ppmCommitAllBtn');
-    if (btnC) btnC.textContent = `🛒 Выбранные (${cnt})`;
+    if (btnC) btnC.textContent = `Список (${cnt})`;
     if (commitBtn) commitBtn.textContent = `✅ Записать в прием пищи (${cnt})`;
   }
 
   function openProductPickerModal() {
+    document.getElementById('ppmFavoriteFilter').value = '';
     ppmCartItems = [];
     const slots = MEAL_DEFINITIONS[state.profile.mealsPerDay || 4] || MEAL_DEFINITIONS[4];
     const ppmSlot = document.getElementById('ppmMealSlotSelect');
@@ -5786,7 +5821,7 @@ list.innerHTML = favs.map((f, i) => `
     updatePpmCartBadges();
 
     const prev = document.getElementById('ppmPreviewText');
-    if (prev) prev.textContent = `✅ Добавлено в «Выбранные»: ${selectedProductObj.name} (${portionLabel})`;
+    if (prev) prev.textContent = `✅ Добавлено в «Список»: ${selectedProductObj.name} (${portionLabel})`;
   }
 
   function removePpmCartItem(idx) {
@@ -5828,7 +5863,7 @@ list.innerHTML = favs.map((f, i) => `
 
   function commitPpmCartToMeal() {
     // Если пользователь ничего не нажал в корзину, но выбрал продукт и жмет финальную кнопку — добавим текущий продукт
-    if (ppmCartItems.length === 0 && selectedProductObj) {
+    if (ppmCartItems.length === 0 && selectedProductObj && !document.getElementById('ppmPaneSearch').hidden) {
       const { grams, portionLabel } = getPpmGramsAndLabel();
       if (grams > 0) {
         const r = grams / 100;
