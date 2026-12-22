@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="pink">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#ec4899" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Прайм — Персональный трекер</title>
@@ -818,14 +818,46 @@
     }
     .app-alert-title { font-size: 1.05rem; font-weight: 800; color: var(--primary-deep); margin-bottom: 8px; }
     .app-alert-text { font-size: 0.86rem; color: var(--text); line-height: 1.45; margin-bottom: 16px; }
+      /* Mobile controls */
+    body { -webkit-text-size-adjust: 100%; }
+    button { touch-action: manipulation; }
+    input:not([type=checkbox],[type=radio],[type=range],[type=color]), select, textarea {
+      min-height: 46px; font-size: 16px !important; min-width: 0;
+    }
+    .field label { font-size: 14px; line-height: 1.4; }
+    .bottom-nav {
+      bottom: 0; left: 0; right: 0; gap: 0; padding: 5px 2px calc(5px + env(safe-area-inset-bottom));
+      border-radius: 20px 20px 0 0; box-shadow: 0 -4px 20px #2416350d;
+    }
+    .nav-btn { min-width: 0; padding: 7px 0; font-size: clamp(11px,3.3vw,14px); letter-spacing: -.3px; }
+    .nav-btn .nav-icon { font-size: 22px; }
+    #onboardingModal { padding: 0; }
+    #onboardingModal .modal {
+      width: 100%; max-width: 540px; max-height: 100dvh; height: 100dvh;
+      padding: calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
+      border: none; border-radius: 0;
+    }
+    #onboardingModal .card-title { font-size: 24px; }
+    #onboardingModal p { line-height: 1.5; }
+    .btn-soft, .yn-btn, .btn-primary { min-height: 44px !important; font-size: max(14px, .875rem) !important; }
+    .field { min-width: 0; }
+    .stat-label, .stat-sub, .brand p, .info-banner, #funCompareText, #onboardingModal p {
+      font-size: 14px !important; line-height: 1.35;
+    }
+    .stat-val { color: var(--primary-deep); font-size: 22px; }
+    .stat-box { background: var(--card); padding: 12px 6px; }
+    .header-actions button { min-height: 44px; min-width: 44px; font-size: 15px; }
+    @media (max-width: 540px) {
+      header { position: relative; }
+      .header-top { flex-direction: column; align-items: stretch; gap: 12px; }
+      .brand h1 { font-size: 22px; overflow-wrap: anywhere; }
+      .header-actions button:last-child { flex: 1; background: white; color: #38233a; }
+      .header-actions button:nth-child(2) { flex: .6; }
+      .nav-btn { flex: auto; }
+    }
   </style>
 </head>
 <body>
-<div id="splashScreen" style="position:fixed; inset:0; z-index:9999; background:var(--bg-grad); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.5s ease;">
-  <img src="app-icon.png" alt="Прайм" style="width:120px; height:120px; border-radius:28px; box-shadow:var(--shadow); margin-bottom:14px; object-fit:cover;" />
-  <div style="font-size:1.5rem; font-weight:900; color:var(--primary-deep); letter-spacing:-0.02em;">ПРАЙМ</div>
-  <div style="font-size:0.82rem; color:var(--muted); margin-top:4px; font-weight:600;">Персональный трекер</div>
-</div>
 <header>
   <div class="header-top">
     <div class="brand">
@@ -834,8 +866,8 @@
     </div>
     <div class="header-actions">
       <button class="btn-header" onclick="openAccountsModal()" title="Сменить пользователя">👥</button>
-      <button class="btn-sos" onclick="openSosModal()">🆘 SOS</button>
-      <button class="btn-header" onclick="openReportModal()">+ Отчет</button>
+      <button class="btn-sos" onclick="openSosModal()">SOS</button>
+      <button class="btn-header" onclick="openReportModal()">+ Отчёт</button>
     </div>
   </div>
 </header>
@@ -1460,6 +1492,7 @@
         <div class="field" style="flex:1;">
           <label>Базовые ккал:</label>
           <input type="number" step="10" id="profStartKcal" />
+          <button type="button" class="btn-soft" onclick="recalculateProfileCalories()">Пересчитать норму</button>
         </div>
         <div class="field" style="flex:1;">
           <label>Приемов пищи:</label>
@@ -1605,10 +1638,10 @@
 <div class="modal-backdrop" id="onboardingModal">
   <div class="modal">
     <div class="card-title">
-      <span>✨ Создание личного профиля</span>
+      <span>Твой профиль</span>
     </div>
     <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
-      Заполни параметры — я автоматически рассчитаю ИМТ, уровень активности, дневной калораж и цель!
+      Укажи свои данные, чтобы рассчитать дневную норму калорий. Позже их можно изменить.
     </p>
 
     <div class="field">
@@ -2251,6 +2284,25 @@
     return Math.max(10, Math.min(120, age));
   }
 
+  function activityInput(id, fallback) {
+    const value = document.getElementById(id).valueAsNumber;
+    return Number.isFinite(value) && value >= 0 ? value : fallback;
+  }
+
+  function recalculateProfileCalories() {
+    const value = id => document.getElementById(id).value;
+    const age = calcAgeFromBirthDate(value('profBirthDate'), Number(value('profAge')));
+    const weight = Number(value('profStartWeight'));
+    const height = Number(value('profHeight'));
+    if (!(age > 0 && weight > 0 && height > 0)) {
+      showAppAlert('Проверь данные', 'Укажи возраст, рост и стартовый вес.');
+      return;
+    }
+    const activity = determineActivityMultiplier(activityInput('profActWorkouts', 3), activityInput('profActSteps', 8500));
+    document.getElementById('profStartKcal').value = suggestDefaultStartKcal(
+      weight, height, age, activity, value('profGender'), value('profGoalType'));
+  }
+
   function determineActivityMultiplier(workouts, steps) {
     if (workouts >= 5 || steps >= 12000) return 1.725;
     if (workouts >= 3 || steps >= 9000) return 1.55;
@@ -2750,8 +2802,8 @@ appStore.activeUserId = uid;
     const w = parseFloat(document.getElementById('onbWeight').value);
     const h = parseFloat(document.getElementById('onbHeight').value);
     const age = parseInt(document.getElementById('onbAge').value, 10);
-    const workouts = parseInt(document.getElementById('onbWorkouts').value, 10) || 3;
-    const steps = parseInt(document.getElementById('onbSteps').value, 10) || 8500;
+    const workouts = activityInput('onbWorkouts', 3);
+    const steps = activityInput('onbSteps', 8500);
     const goalType = document.getElementById('onbGoalType').value;
     const act = determineActivityMultiplier(workouts, steps);
 
@@ -2792,8 +2844,8 @@ appStore.activeUserId = uid;
     const weight = parseFloat(document.getElementById('onbWeight').value);
     const goalWeight = parseFloat(document.getElementById('onbGoalWeight').value);
     const goalType = document.getElementById('onbGoalType').value;
-    const workouts = parseInt(document.getElementById('onbWorkouts').value, 10) || 3;
-    const steps = parseInt(document.getElementById('onbSteps').value, 10) || 8500;
+    const workouts = activityInput('onbWorkouts', 3);
+    const steps = activityInput('onbSteps', 8500);
     const activity = determineActivityMultiplier(workouts, steps);
     const mealsPerDay = parseInt(document.getElementById('onbMealsPerDay').value, 10) || 4;
     const pin = (document.getElementById('onbPin').value || '').trim();
@@ -3424,7 +3476,6 @@ let offSearchTimer = null;
       }
 invalidateProductsCache();
       appStore.sharedProducts = loaded;
-      appStore.sharedProducts = loaded;
       state.sharedProducts = loaded;
       saveState();
 
@@ -3797,6 +3848,10 @@ let searchInputDebounceTimer = null;
     const todayLog = ensureTodayLog();
     if (todayLog.foods) {
       todayLog.foods.splice(idx, 1);
+      const weight = state.history.at(-1)?.weight ?? state.profile.startWeight;
+      todayLog.nutrition = todayLog.foods.length
+        ? isDayKcalInNorm(todayLog, getCurrentDynamicPlan(weight, state.profile).kcal, state.profile.goalType)
+        : null;
       saveState();
       renderAll();
     }
@@ -5071,8 +5126,8 @@ function renderSummaryDonuts() {
     state.profile.startKcal = parseInt(document.getElementById('profStartKcal').value, 10) || 1700;
     state.profile.mealsPerDay = parseInt(document.getElementById('profMealsPerDay').value, 10) || 4;
     state.profile.pin = (document.getElementById('profPin').value || '').trim();
-    state.profile.workoutsPerWeek = parseInt(document.getElementById('profActWorkouts').value, 10) || 3;
-    state.profile.avgSteps = parseInt(document.getElementById('profActSteps').value, 10) || 8500;
+    state.profile.workoutsPerWeek = activityInput('profActWorkouts', 3);
+    state.profile.avgSteps = activityInput('profActSteps', 8500);
     state.profile.activity = determineActivityMultiplier(state.profile.workoutsPerWeek, state.profile.avgSteps);
     state.profile.stepGoal = parseInt(document.getElementById('profStepGoal').value, 10) || 9500;
     state.profile.waterGoal = parseInt(document.getElementById('profWaterGoal').value, 10) || 8;
@@ -5983,7 +6038,9 @@ list.innerHTML = favs.map((f, i) => `
         </div>
       `).join('');
     }
-    if (crAddedIngredients.length > 0) {
+    if (!crAddedIngredients.length) {
+      for (const id of ['crIng', 'crKcal', 'crP', 'crF', 'crC']) document.getElementById(id).value = '';
+    } else {
       document.getElementById('crIng').value = crAddedIngredients.map(x => `${x.name} — ${x.grams} г`).join(', ');
       document.getElementById('crKcal').value = Math.round(crAddedIngredients.reduce((s, x) => s + x.kcal, 0));
       document.getElementById('crP').value = Math.round(crAddedIngredients.reduce((s, x) => s + x.p, 0));
@@ -5992,17 +6049,6 @@ list.innerHTML = favs.map((f, i) => `
     }
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    renderAll();
-    syncSharedProducts(false);
-    setTimeout(() => {
-      const sp = document.getElementById('splashScreen');
-      if (sp) {
-        sp.style.opacity = '0';
-        setTimeout(() => sp.remove(), 500);
-      }
-    }, 1200);
-  });
   renderAll();
   syncSharedProducts(false);
 </script>
