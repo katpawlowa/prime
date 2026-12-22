@@ -2057,13 +2057,16 @@
   function exerciseTile(pose) {
     const poses = ['breath','catcow','bridge','sideleg','stretch','bounce','neck','sidebend','hiprot','inhale','march','squat','pushup','lunge','plank'];
     const index = poses.indexOf(pose);
+    const male = state.profile.gender === 'male';
+    const sheet = male ? 'poses-male.webp' : 'poses.webp';
+    const sheetHeight = male ? 1620 : 1619;
     // Each row has a slightly different baseline in the illustrated sheet.
     const row = Math.floor(index / 3);
     const top = pose === "stretch" ? 404 : pose === "sideleg" ? 366 : [0,322,650,979,1324][row];
     const height = pose === "stretch" ? 248 : pose === "sideleg" ? 274 : [320,322,325,342,295][row];
     const x = [0,324,644][index%3];
     return `<button class="poseTile" aria-label="Увеличить иллюстрацию" onclick="showExercise(this)">
-      <span style="aspect-ratio:324/${height};background-size:${971/324*100}% ${1619/height*100}%;background-position:${x/647*100}% ${top/(1619-height)*100}%"></span>
+      <span style="background-image:url(${sheet});aspect-ratio:324/${height};background-size:${971/324*100}% ${sheetHeight/height*100}%;background-position:${x/647*100}% ${top/(sheetHeight-height)*100}%"></span>
     </button>`;
   }
 
