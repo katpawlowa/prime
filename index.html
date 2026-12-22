@@ -856,7 +856,7 @@
       .nav-btn { flex: auto; }
     }
   </style>
-</head>
+<link rel="stylesheet" href="mobile.css"></head>
 <body>
 <header>
   <div class="header-top">
@@ -2577,9 +2577,11 @@ appStore.activeUserId = uid;
 
   function setTheme(themeName) {
     state.theme = themeName;
+    themeName = state.profile.autoNight && matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : themeName;
     document.documentElement.setAttribute('data-theme', themeName);
     document.body.setAttribute('data-theme', themeName);
-    const colors = { pink: '#ec4899', black: '#09090b', blue: '#0284c7', purple: '#9333ea', green: '#16a34a' };
+    document.body.dataset.look = themeName === 'black' ? 'tech' : themeName === 'purple' ? 'life' : 'soft';
+    const colors = { peach:'#ba5732',coffee:'#88634b',pink: '#ec4899', black: '#09090b', blue: '#0284c7', purple: '#9333ea', green: '#16a34a' };
     document.getElementById('metaThemeColor').setAttribute('content', colors[themeName] || '#ec4899');
     document.querySelectorAll('.theme-pill').forEach(p => {
       p.classList.toggle('active', p.getAttribute('data-t') === themeName);
@@ -3241,6 +3243,8 @@ const userCloudKey = ensureUserCloudKey();
     if (keyText) keyText.textContent = userCloudKey;
 
     renderCalorieTracker(currentStage);
+    homeP(currentStage);
+    elP('nightP').checked=!!state.profile.autoNight;
     renderWorkoutPresetDetails();
     renderSavings();
    renderHeatmap();
@@ -3847,13 +3851,7 @@ let searchInputDebounceTimer = null;
   function deleteFoodLogEntry(idx) {
     const todayLog = ensureTodayLog();
     if (todayLog.foods) {
-      todayLog.foods.splice(idx, 1);
-      const weight = state.history.at(-1)?.weight ?? state.profile.startWeight;
-      todayLog.nutrition = todayLog.foods.length
-        ? isDayKcalInNorm(todayLog, getCurrentDynamicPlan(weight, state.profile).kcal, state.profile.goalType)
-        : null;
-      saveState();
-      renderAll();
+      removeFoodP(todayLog,idx);
     }
   }
 
@@ -4764,7 +4762,14 @@ let isWeightHistoryOpen = false;
     ctx.stroke();
     ctx.setLineDash([]);
 
-    const pts = state.history;
+    const pts = historyP();
+    if (!pts.length) {
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = muted;
+      ctx.fillText('Нет измерений за этот период', 20, 70);
+      elP('movingAvgBadge').textContent = 'Нет данных';
+      return;
+    }
     const movingAvg = pts.map((_, idx) => {
       const slice = pts.slice(Math.max(0, idx - 2), idx + 1);
       return slice.reduce((a, b) => a + b.weight, 0) / slice.length;
@@ -4791,7 +4796,7 @@ let isWeightHistoryOpen = false;
       ctx.arc(x, y, 4, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = text;
-      ctx.fillText(p.weight.toFixed(1), x - 10, y - 8);
+      if (idx % Math.ceil(pts.length / 6) === 0) ctx.fillText(p.weight.toFixed(1), x - 10, y - 8);
     });
   }
 
@@ -6049,6 +6054,9 @@ list.innerHTML = favs.map((f, i) => `
     }
   }
 
+</script><script src="mobile.js"></script><script>
+  mountP();
+  setupExtrasP();
   renderAll();
   syncSharedProducts(false);
 </script>
