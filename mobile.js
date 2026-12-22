@@ -56,7 +56,7 @@ function homeP(plan){
  const list=foods.filter(x=>x.meal===m.key);
  return `<button class="mealp" onclick="pickP('${m.key}')">${icoP(({breakfast:'sun',lunch:'food',dinner:'moon'})[m.key]||'cup')}${m.label.slice(m.label.indexOf(' ')+1)}<small>${list.length?(count?sumP(list,'kcal')+' ккал':'Записано'):''}</small><i>${icoP('add')}</i></button>`}).join('');
  elP('homeView').innerHTML=`
- <div class="flexp"><div><div class="cap"><svg class="sealP" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"><ellipse cx="16" cy="16" rx="8" ry="15" transform="rotate(40 16 16)"/><ellipse cx="16" cy="16" rx="8" ry="15" transform="rotate(-40 16 16)"/><path d="M16 1V31"/></svg>ПРАЙМ <span>· ${now.toLocaleDateString('ru',{day:'numeric',month:'long'}).toUpperCase()}</span></div><h2 id="helloP"></h2></div><button class="roundp" aria-label="Сменить профиль" onclick="openAccountsModal()">${icoP('user')}</button></div>
+ <div class="flexp"><div><div class="cap"><svg class="sealP" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"><ellipse cx="16" cy="16" rx="8" ry="15" transform="rotate(40 16 16)"/><ellipse cx="16" cy="16" rx="8" ry="15" transform="rotate(-40 16 16)"/><path fill="currentColor" stroke="none" d="M16 0Q16 4 19 5Q16 6 16 10Q16 6 13 5Q16 4 16 0M16 9L16.6 16L16 32L15.4 16Z"/></svg>ПРАЙМ <span>· ${now.toLocaleDateString('ru',{day:'numeric',month:'long'}).toUpperCase()}</span></div><h2 id="helloP"></h2></div><button class="roundp" aria-label="Сменить профиль" onclick="openAccountsModal()">${icoP('user')}</button></div>
  <div class="weekp">${weekly}</div>
  ${count?`<section class="panelp"><svg class="silkP" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:16},(_,i)=>`<path d="M-5 ${20+i*4} C100 ${150-i*3} 270 ${-40+i*8} 405 ${80-i*4}"/>`).join('')}</svg><div class="flexp" style="margin-bottom:13px"><h3>Калории</h3><small>${total>plan.kcal?'Сверх цели':'Осталось'} ${Math.abs(plan.kcal-total)} ккал</small></div>
  <div class="flexp"><div class="gaugep"><svg viewBox="0 0 120 120" fill="none" stroke-width="9"><circle cx="60" cy="60" r="54" stroke="var(--border)"/><circle cx="60" cy="60" r="54" pathLength="100" stroke="var(--primary)" stroke-linecap="round" stroke-dasharray="${ratio(total,plan.kcal)} 100"/></svg><strong>${total}</strong><small>из ${plan.kcal} ккал</small></div><div class="macrosp">${stats}<small>БЖУ в граммах</small></div></div></section>`:''}
@@ -220,4 +220,17 @@ function recentP(){
   button.onclick=()=>{elP('actionsP').close();ensureTodayLog().foods??=[];ensureTodayLog().foods.push({...item,meal:elP('foodMealSlotSelect').value});refreshFoodP(ensureTodayLog())};
   elP('panelBody').append(button)
  }
+}
+
+// The contact sheet is irregular. Crop inside each photographed plate's cell.
+function dishPhoto(id){
+ const match=/^([bldt])([1-9]|10)$/.exec(id);
+ if(!match)return '';
+ const index={b:0,l:10,d:20,t:30}[match[1]]+Number(match[2])-1;
+ if(index>=38)return '';
+ const row=Math.floor(index/5);
+ const y=[0,177,341,503,662,813,963,1109,1254];
+ const middle=(y[row]+y[row+1])/2;
+ const cx=125.4+250.8*(index%5);
+ return `<div aria-hidden="true" class="dishPhoto" style="background-position:${100*(cx-120)/(1254-240)}% ${100*(middle-65)/(1254-130)}%"></div>`;
 }

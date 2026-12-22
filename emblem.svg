@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <defs>
+ <linearGradient id="wine" x2=".8" y2="1"><stop stop-color="#963e57"/><stop offset="1" stop-color="#401326"/></linearGradient>
+ <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#ffe2ad"/><stop offset=".48" stop-color="#fff5df"/><stop offset="1" stop-color="#d6aa73"/></linearGradient>
+ </defs>
+ <rect width="512" height="512" fill="url(#wine)"/>
+ <g fill="none" stroke="url(#gold)" stroke-width="12">
+ <ellipse cx="256" cy="256" rx="89" ry="181" transform="rotate(40 256 256)"/>
+ <ellipse cx="256" cy="256" rx="89" ry="181" transform="rotate(-40 256 256)"/>
+ </g>
+ <path fill="#ffe4ba" d="M256 71Q261 118 283 130Q261 142 256 189Q251 142 229 130Q251 118 256 71M256 176L263 261L256 433L249 261Z"/>
+</svg>

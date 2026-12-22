@@ -171,3 +171,58 @@ body[data-theme=pink] .container{padding-top:calc(24px + env(safe-area-inset-top
  [data-theme=pink] #homeView .pairp small{font-size:12px}
  [data-theme=pink] .theme-grid{grid-template-columns:repeat(3,1fr)}
 }
+
+@font-face{font-family:PrimeSymbols;src:url(symbols.woff) format('woff');font-display:swap}
+body,button,input,textarea,select,.badge,.tools,.avatar-pill,.card-title span{
+ font-family:PrimeSymbols,Manrope,sans-serif;font-variant-emoji:text
+}
+[data-theme=pink] .badge{font-family:PrimeSymbols,Manrope,sans-serif}
+[data-theme=pink] .card-title span:not(.badge),[data-theme=black] .card-title span:not(.badge){font-family:PrimeSymbols,Lora,serif}
+.avatar-pill{color:var(--primary-deep)}
+.chartKey{text-align:center;color:var(--muted);font-size:13px;font-weight:650}
+.meal-card{background:var(--card);border-radius:19px;padding:14px;overflow:hidden;margin-bottom:16px}
+.dishPhoto{background-image:url(dishes.webp);background-size:522.5% 964.615%;aspect-ratio:240/130;max-height:none;margin:-14px -14px 14px}
+.meal-header{font:600 18px/1.3 Lora,serif;color:var(--text);align-items:flex-start;overflow-wrap:anywhere}
+.meal-header small{display:block;color:var(--muted);font:700 11px Manrope,sans-serif;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.meal-kcal{font:700 13px Manrope,sans-serif;color:var(--primary-deep)}
+.meal-desc,.meal-recipe{font-size:14px;line-height:1.55;margin-top:8px}
+.meal-card>.row{display:grid;grid-template-columns:1fr 1fr 44px;gap:6px}
+.meal-card>.row button:first-child{grid-column:1/-1}
+.meal-card>.row button{padding:5px 2px}
+.meal-card [aria-pressed=true]{color:var(--primary-deep);background:var(--surface-2)}
+@media(max-width:365px){.meal-header{flex-direction:column}}
+@media(prefers-reduced-motion:no-preference){
+ .meal-recipe.open,.modal-backdrop.open .modal{animation:appearP .22s ease-out}
+ button{transition:transform .15s ease,background-color .2s ease}
+ button:active{transform:scale(.97)}
+ .gaugep circle:last-child{animation:ringIn .6s ease-out}
+ @keyframes ringIn{from{stroke-dasharray:0 100}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Graphite and champagne */
+html[data-theme=black],body[data-theme=black]{
+ --bg-grad:linear-gradient(160deg,#1d1c1d,#131315);--card:#242325;--surface:#2d2b2c;
+ --surface-2:#383333;--text:#fff8ed;--muted:#c2b9ae;--border:#413e3d;
+ --primary:#eac791;--primary-dark:#84603c;--primary-deep:#f2d5a5;--primary-soft:#a18a69;
+ --success:#90c7b2;--danger:#f7a5a0;--chart-grid:#413e3d;--shadow:0 6px 20px #0001
+}
+[data-theme=black] :is(.panelp,.tools,.card,.stat-box){border-radius:20px;border:1px solid var(--border)}
+[data-theme=black] #homeView section.panelp{background:linear-gradient(140deg,#403735,#242224 75%);border-color:#625241}
+[data-theme=black] .sealP{display:block;width:24px;height:24px;stroke-width:1.35}
+[data-theme=black] #homeView .cap{display:flex;align-items:center;gap:8px;letter-spacing:2px}
+[data-theme=black] #homeView h2,[data-theme=black] .pageTitleP{font:500 clamp(23px,6.6vw,32px)/1.3 Lora,serif;margin-top:8px}
+[data-theme=black] #homeView h3,[data-theme=black] .pairp strong,[data-theme=black] .gaugep strong{font-family:Lora,serif;font-weight:500}
+[data-theme=black] .gaugep circle:last-child{stroke:var(--primary);stroke-width:6}
+[data-theme=black] .macrosp .barp div{background:#d59c92!important}
+[data-theme=black] .macrosp .barp:nth-child(4) div{background:var(--primary)!important}
+[data-theme=black] .macrosp .barp:nth-child(6) div{background:var(--success)!important}
+[data-theme=black] .bottom-nav button.nav-btn{color:var(--muted)}
+[data-theme=black] .bottom-nav button.nav-btn.active{color:var(--primary)}
+[data-theme=black] .bottom-nav .addp{border-radius:50%}
+[data-theme=black] .btn,[data-theme=black] .bottom-nav .addp,[data-theme=black] #homeView .weekp .nowp,
+[data-theme=black] #homeView .nowp small,[data-theme=black] .ppmTabs [aria-pressed=true],
+[data-theme=black] button[style*="background:var(--primary)"],[data-theme=black] .yn-btn.active-gender{
+ background:var(--primary)!important;color:#271c14!important;box-shadow:none
+}
+[data-theme=black] #homeView .nowp small{background:transparent!important}

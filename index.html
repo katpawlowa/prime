@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Прайм — Персональный трекер</title>
   <meta name="description" content="Персональный трекер прогресса с индивидуальным расчетом КБЖУ, умным меню, трекером привычек и обратной связью" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="app-icon.png" />
-  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="manifest" href="manifest.json?v=2" />
+  <link rel="icon" type="image/png" href="app-icon.png?v=2" />
+  <link rel="apple-touch-icon" href="app-icon.png?v=2" />
   <style>
    :root, [data-theme="pink"] {
       --bg-grad: linear-gradient(180deg, #ffeaf2 0%, #fff7fa 50%, #fff0f6 100%);
@@ -856,7 +856,7 @@
       .nav-btn { flex: auto; }
     }
   </style>
-<link rel="stylesheet" href="mobile.css?v=wine1"></head>
+<link rel="stylesheet" href="mobile.css?v=atelier2"></head>
 <body>
 <header>
   <div class="header-top">
@@ -910,7 +910,7 @@
     <!-- ETA & Diet Break Timer Banner -->
     <div class="info-banner">
       <div>
-        <div style="font-weight:800; color:var(--primary-deep);">🗓️ Финиш: <span id="exactEtaFull">—</span></div>
+        <div style="font-weight:800; color:var(--primary-deep);">🗓 Финиш: <span id="exactEtaFull">—</span></div>
         <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;" id="dietBreakStatusText">До каникул: 11 нед.</div>
       </div>
       <button class="btn-soft" id="btnToggleDietBreak" onclick="toggleDietBreak()">🌴 Каникулы</button>
@@ -923,7 +923,7 @@
         <span class="badge" id="wellnessBadge">Норма</span>
       </div>
       <div class="row" id="cycleSelectorRow" style="margin-bottom:8px;">
-        <button class="btn-soft" style="flex:1;" onclick="setCyclePhase('normal')">☀️ Обычная фаза</button>
+        <button class="btn-soft" style="flex:1;" onclick="setCyclePhase('normal')">☀ Обычная фаза</button>
         <button class="btn-soft" style="flex:1;" onclick="setCyclePhase('pms')">💧 ПМС / Задержка воды</button>
         <button class="btn-soft" style="flex:1;" onclick="setCyclePhase('period')">🌸 Менструация</button>
       </div>
@@ -936,7 +936,7 @@
     <div class="card">
       <div class="card-title">
         <span>Дневник питания</span>
-        <span class="badge" id="cloudSyncBadge" title="Общая база продуктов">☁️ Синхронизация...</span>
+        <span class="badge" id="cloudSyncBadge" title="Общая база продуктов">☁ Синхронизация...</span>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
@@ -960,7 +960,7 @@
           <div style="font-size:1rem; font-weight:900; color:var(--success);" id="energyBurnedVal">0 ккал</div>
         </div>
         <div>
-          <div style="font-size:0.7rem; color:var(--muted); font-weight:700;" id="energyNetLabel">⚖️ Итог дня</div>
+          <div style="font-size:0.7rem; color:var(--muted); font-weight:700;" id="energyNetLabel">⚖ Итог дня</div>
           <div style="font-size:1rem; font-weight:900; color:var(--primary-deep);" id="energyNetVal">0 ккал</div>
         </div>
       </div>
@@ -1013,7 +1013,7 @@
 
       <!-- Quick Manual Entry Toggle -->
       <div>
-        <button class="btn-soft" style="width:100%;" onclick="document.getElementById('quickManualFoodBox').classList.toggle('open')">✍️ Быстрый ввод блюда вручную в выбранный прием пищи</button>
+        <button class="btn-soft" style="width:100%;" onclick="document.getElementById('quickManualFoodBox').classList.toggle('open')">✍ Быстрый ввод блюда вручную в выбранный прием пищи</button>
         <div class="meal-recipe" id="quickManualFoodBox" style="margin-top:6px;">
           <div class="row" style="margin-bottom:6px;">
             <input type="text" id="qmFoodName" placeholder="Название блюда (напр: Кофе 300 мл)" style="flex:2;" />
@@ -1149,10 +1149,10 @@
 <!-- Roadmap Table -->
     <div class="card">
       <div class="card-title">
-        <span>🗺️ Персональная дорожная карта</span>
+        <span>🗺 Персональная дорожная карта</span>
         <span class="badge" id="roadmapCurrentStageBadge">Этап 1</span>
       </div>
-      <table>
+      <div style="overflow-x:auto" tabindex="0" aria-label="Этапы плана"><table>
         <thead>
           <tr>
             <th>Этап</th>
@@ -1163,7 +1163,7 @@
           </tr>
         </thead>
         <tbody id="roadmapTableBody"></tbody>
-      </table>
+      </table></div>
       <div style="margin-top:12px; padding:11px; background:var(--surface); border:1px solid var(--border); border-radius:14px; font-size:0.78rem; line-height:1.45;" id="roadmapFooterInfo">
         <strong>💡 Диетические каникулы:</strong> каждые 10–12 недель дефицита делай перерыв на 7–14 дней (+300 ккал к норме за счет круп, фруктов и полезных жиров).
       </div>
@@ -1241,7 +1241,8 @@
       <p style="font-size:0.75rem; color:var(--muted); margin-bottom:6px;">
         Плавная линия сглаживает скачки воды и показывает реальный прогресс.
       </p>
-      <canvas id="weightChart"></canvas>
+      <canvas id="weightChart" role="img"></canvas>
+      <div class="chartKey">● Вес, кг　<span style="color:var(--success)">┄ Цель</span></div>
       <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
         <div onclick="toggleWeightHistoryList()" style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:0.78rem; font-weight:800; color:var(--primary-deep);">
           <span>📋 История взвешиваний и замеров (<span id="weightHistoryCount">0</span>)</span>
@@ -1311,7 +1312,7 @@
 <!-- Калькулятор расхода калорий по видам тренировок -->
     <div class="card">
       <div class="card-title">
-        <span>🏋️‍♀️ Дневник тренировок и расход калорий</span>
+        <span>🏋‍♀ Дневник тренировок и расход калорий</span>
         <span class="badge" id="sportBurnedBadge">Потрачено сегодня: 0 ккал</span>
       </div>
       <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
@@ -1320,7 +1321,7 @@
       <div class="field">
         <label>Вид тренировки / активности:</label>
         <select id="sportActivitySelect" onchange="updateSportBurnPreview()">
-          <option value="7.0|Силовая тренировка в зале">🏋️ Силовая тренировка с весами (интенсивная)</option>
+          <option value="7.0|Силовая тренировка в зале">🏋 Силовая тренировка с весами (интенсивная)</option>
           <option value="5.0|Силовая тренировка (средняя)">💪 Силовая тренировка / Тренажерный зал (средняя)</option>
           <option value="8.5|Бег (трусцой 8-9 км/ч)">🏃 Бег трусцой (8–9 км/ч)</option>
           <option value="11.0|Бег (быстрый / интервальный)">⚡ Быстрый или интервальный бег / HIIT</option>
@@ -1328,7 +1329,7 @@
           <option value="6.8|Велосипед / Сайкл">🚴 Велосипед / Велотренажер</option>
           <option value="7.5|Плавание в бассейне">🏊 Плавание в бассейне</option>
           <option value="6.5|Танцы / Аэробика / Зумба">💃 Танцы / Зумба / Аэробика</option>
-          <option value="3.3|Пилатес / Йога / Растяжка">🧘‍♀️ Пилатес / Йога / Стретчинг</option>
+          <option value="3.3|Пилатес / Йога / Растяжка">🧘‍♀ Пилатес / Йога / Стретчинг</option>
           <option value="6.0|Домашнее кардио / Фулбоди">🔥 Домашняя круговая тренировка (Фулбоди)</option>
         </select>
       </div>
@@ -1349,21 +1350,21 @@
     <!-- Built-in Light Workout Timer -->
     <div class="card">
       <div class="card-title">
-        <span>⏱️ Таймер легких домашних тренировок</span>
+        <span>⏱ Таймер легких домашних тренировок</span>
         <span class="badge" id="timerStatusBadge">Готов</span>
       </div>
       <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
         Выбери мягкий комплекс на 15–25 минут без прыжков и нагрузки на суставы. После завершения тренировка автоматически засчитается в цели дня!
       </p>
       <div class="row" style="margin-bottom:8px;">
-        <button class="btn-soft" style="flex:1;" onclick="selectWorkoutPreset(0)">🧘‍♀️ Пилатес (15 мин)</button>
+        <button class="btn-soft" style="flex:1;" onclick="selectWorkoutPreset(0)">🧘‍♀ Пилатес (15 мин)</button>
         <button class="btn-soft" style="flex:1;" onclick="selectWorkoutPreset(1)">🌿 Зарядка (10 мин)</button>
         <button class="btn-soft" style="flex:1;" onclick="selectWorkoutPreset(2)">💪 Фулбоди (20 мин)</button>
       </div>
       <div class="workout-card" id="workoutPresetDetails"></div>
       <div class="timer-display" id="workoutTimerDisplay">15:00</div>
       <div class="row">
-        <button class="btn" style="flex:1;" id="btnStartTimer" onclick="toggleWorkoutTimer()">▶️ Старт</button>
+        <button class="btn" style="flex:1;" id="btnStartTimer" onclick="toggleWorkoutTimer()">▶ Старт</button>
         <button class="btn-soft" onclick="resetWorkoutTimer()">Сброс</button>
         <button class="btn-soft" onclick="finishWorkoutEarly()">✅ Завершить и засчитать</button>
       </div>
@@ -1385,7 +1386,7 @@
       <div class="row" style="margin-bottom:8px;">
         <button class="btn" style="flex:1;" onclick="generateMenu(1, false)">На 1 день</button>
         <button class="btn-soft" style="flex:1;" onclick="generateMenu(7, false)">На 7 дней</button>
-        <button class="btn-soft" onclick="generateMenu(1, true)" title="Собрать из отмеченных сердечком">❤️ Из избранного</button>
+        <button class="btn-soft" onclick="generateMenu(1, true)" title="Собрать из отмеченных сердечком">❤ Из избранного</button>
       </div>
       <button class="btn-soft" style="width:100%;" onclick="openCustomRecipeModal()">+ Добавить свой рецепт в базу</button>
     </div>
@@ -1424,7 +1425,7 @@
       <div class="theme-grid" id="profileThemeGrid">
         <button class="theme-pill" style="background:#69263e;" data-t="pink" onclick="setTheme('pink')">Бордо</button>
         <button class="theme-pill" style="background:#ec4899;" data-t="rose" onclick="setTheme('rose')">Розовая</button>
-        <div class="theme-pill" style="background:#27272a; border:1px solid #52525b;" data-t="black" onclick="setTheme('black')">Черная</div>
+        <div class="theme-pill" style="background:#27272a; border:1px solid #52525b;" data-t="black" onclick="setTheme('black')">Графит</div>
         <div class="theme-pill" style="background:#0284c7;" data-t="blue" onclick="setTheme('blue')">Синяя</div>
         <div class="theme-pill" style="background:#9333ea;" data-t="purple" onclick="setTheme('purple')">Фиолет.</div>
         <div class="theme-pill" style="background:#16a34a;" data-t="green" onclick="setTheme('green')">Зеленая</div>
@@ -1544,7 +1545,7 @@
 <!-- Cloud Backup & Restore in Firebase -->
     <div class="card">
       <div class="card-title">
-        <span>☁️ Облачное сохранение прогресса</span>
+        <span>☁ Облачное сохранение прогресса</span>
         <span class="badge" id="cloudProfileKeyBadge">Ключ: —</span>
       </div>
       <p style="font-size:0.75rem; color:var(--muted); margin-bottom:8px;">
@@ -1554,7 +1555,7 @@
         <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">Твой ключ: <strong id="cloudSyncKeyText" style="color:var(--primary-deep); font-size:0.9rem;">—</strong></span>
         <button type="button" class="btn-soft" style="padding:4px 9px; min-height:28px; font-size:0.72rem;" onclick="copyCloudSyncKey()">📋 Копировать</button>
       </div>
-      <button type="button" class="btn" style="width:100%; margin-bottom:8px;" onclick="backupUserToCloud(true)">☁️ Выгрузить текущий прогресс в облако</button>
+      <button type="button" class="btn" style="width:100%; margin-bottom:8px;" onclick="backupUserToCloud(true)">☁ Выгрузить текущий прогресс в облако</button>
       <div style="border-top:1px dashed var(--border); padding-top:8px; margin-top:4px;">
         <label style="display:block; font-size:0.74rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Восстановить профиль по ключу (своему или с другого телефона):</label>
         <div class="row" style="gap:6px;">
@@ -1601,7 +1602,7 @@
         <span>👥 Пользователи и сброс</span>
       </div>
       <button class="btn-soft" style="width:100%; margin-bottom:8px;" onclick="openAccountsModal()">👥 Сменить или добавить пользователя</button>
-      <button class="btn-danger" onclick="resetFullProfile()">🗑️ Удалить текущего пользователя</button>
+      <button class="btn-danger" onclick="resetFullProfile()">🗑 Удалить текущего пользователя</button>
     </div>
   </div>
 
@@ -1618,7 +1619,7 @@
     <span>Прогресс</span>
   </button>
   <button class="nav-btn" onclick="switchTab('roadmap', this)">
-    <span class="nav-icon">⏱️</span>
+    <span class="nav-icon">⏱</span>
     <span>Спорт</span>
   </button>
   <button class="nav-btn" onclick="switchTab('meals', this)">
@@ -1650,7 +1651,7 @@
       <div class="theme-grid" id="onbThemeGrid">
         <button class="theme-pill active" style="background:#69263e;" data-t="pink" onclick="setTheme('pink')">Бордо</button>
         <button class="theme-pill" style="background:#ec4899;" data-t="rose" onclick="setTheme('rose')">Розовая</button>
-        <div class="theme-pill" style="background:#27272a; border:1px solid #52525b;" data-t="black" onclick="setTheme('black')">Черная</div>
+        <div class="theme-pill" style="background:#27272a; border:1px solid #52525b;" data-t="black" onclick="setTheme('black')">Графит</div>
         <div class="theme-pill" style="background:#0284c7;" data-t="blue" onclick="setTheme('blue')">Синяя</div>
         <div class="theme-pill" style="background:#9333ea;" data-t="purple" onclick="setTheme('purple')">Фиолет.</div>
         <div class="theme-pill" style="background:#16a34a;" data-t="green" onclick="setTheme('green')">Зеленая</div>
@@ -1754,7 +1755,7 @@
 
     <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:10px; margin-bottom:12px; font-size:0.8rem; line-height:1.45;">
       <div>📊 Индекс массы тела (ИМТ): <strong id="onbBmiPreview">—</strong></div>
-      <div>🗓️ Прогноз достижения цели: <strong id="onbEtaPreview">—</strong></div>
+      <div>🗓 Прогноз достижения цели: <strong id="onbEtaPreview">—</strong></div>
     </div>
 
     <button class="btn" style="width:100%;" onclick="completeOnboarding()">Создать профиль и начать 🚀</button>
@@ -1886,8 +1887,8 @@
       <label>Вес 1 порции / штуки в граммах (необязательно):</label>
       <input type="number" step="1" id="npPortion" placeholder="Например: 55 (оставь пустым, если только на граммы)" />
     </div>
-    <button class="btn" style="width:100%;" id="btnSaveSharedProd" onclick="saveNewSharedProduct()">☁️ Сохранить и выгрузить в облако</button>
-    <button class="btn-danger" style="margin-top:8px; display:none;" id="btnDeleteSharedProd" onclick="deleteSharedProductFromCloud()">🗑️ Удалить этот продукт из облака</button>
+    <button class="btn" style="width:100%;" id="btnSaveSharedProd" onclick="saveNewSharedProduct()">☁ Сохранить и выгрузить в облако</button>
+    <button class="btn-danger" style="margin-top:8px; display:none;" id="btnDeleteSharedProd" onclick="deleteSharedProductFromCloud()">🗑 Удалить этот продукт из облака</button>
   </div>
 </div>
 
@@ -1966,7 +1967,7 @@
 <div class="modal-backdrop" id="editLoggedFoodModal">
   <div class="modal">
     <div class="card-title">
-      <span>✏️ Изменить добавленный продукт</span>
+      <span>✏ Изменить добавленный продукт</span>
       <button class="btn-soft" onclick="closeEditLoggedFoodModal()">✕</button>
     </div>
     <div style="font-weight:800; font-size:0.92rem; color:var(--primary-deep); margin-bottom:10px;" id="elfNameTitle">Продукт</div>
@@ -2026,7 +2027,7 @@
       <div style="background:var(--surface); border:1.5px solid var(--border); border-radius:14px; padding:10px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
           <span style="font-size:0.86rem; font-weight:800; color:var(--primary-deep);" id="ppmSelectedLabel">Выбери продукт выше</span>
-          <button class="btn-soft" style="padding:3px 8px; min-height:26px; font-size:0.74rem;" onclick="openEditSelectedProduct()">✏️ В базе</button>
+          <button class="btn-soft" style="padding:3px 8px; min-height:26px; font-size:0.74rem;" onclick="openEditSelectedProduct()">✏ В базе</button>
         </div>
         <div class="row" style="margin-bottom:8px;">
           <select id="ppmUnitSelect" style="flex:1; font-weight:700;" onchange="onPpmUnitChange()">
@@ -2067,7 +2068,7 @@
 </div>
 
 <script>
-  const AVATAR_OPTIONS = ["🌸", "🦋", "👑", "🐱", "🦊", "🦄", "👩", "👱‍♀️", "🧕", "👨", "🧔", "💪"];
+  const AVATAR_OPTIONS = ["🌸", "🦋", "👑", "🐱", "🦊", "🦄", "👩", "👱", "🧕", "👨", "🧔", "💪"];
 
   function showAppAlert(title, text) {
     document.getElementById('appAlertTitle').textContent = title;
@@ -2104,7 +2105,7 @@
 
   const WORKOUT_PRESETS = [
     {
-      title: "🧘‍♀️ Мягкий пилатес и осанка (15 минут)",
+      title: "🧘‍♀ Мягкий пилатес и осанка (15 минут)",
       minutes: 15,
       exercises: [
         { pose: "breath", name: "Дыхание ребрами и круги плечами (2 мин)", desc: "Сядь ровно, раскрывай грудную клетку на глубоком вдохе и мягко опускай плечи." },
@@ -2451,10 +2452,10 @@ let collapsedMealSlots = {};
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      showAppAlert('Спасибо!', '❤️ Ваше сообщение успешно отправлено разработчику в таблицу!');
+      showAppAlert('Спасибо!', '❤ Ваше сообщение успешно отправлено разработчику в таблицу!');
       txtInput.value = '';
     } catch (e) {
-      showAppAlert('Отправлено', '❤️ Спасибо за отзыв!');
+      showAppAlert('Отправлено', '❤ Спасибо за отзыв!');
       txtInput.value = '';
     }
   }
@@ -2476,7 +2477,7 @@ let collapsedMealSlots = {};
       const u = appStore.users[uid];
       const isCurrent = uid === appStore.activeUserId;
       const uName = u.profile?.name || 'Новый профиль (не заполнен)';
-      const uAvatar = u.profile?.avatar || '🌸';
+      const uAvatar = u.profile?.avatar?.startsWith('👱') ? '👱' : u.profile?.avatar || '🌸';
       const hasPin = !!(u.profile?.pin);
       const latestW = u.history?.length ? `${u.history[u.history.length - 1].weight} кг` : '';
 
@@ -2564,18 +2565,20 @@ appStore.activeUserId = uid;
         const div = document.createElement('div');
         div.className = 'avatar-pill' + (onbSelectedAvatar === ico ? ' active' : '');
         div.textContent = ico;
+        div.setAttribute('aria-label', 'Аватар ' + (AVATAR_OPTIONS.indexOf(ico)+1));
         div.onclick = () => { onbSelectedAvatar = ico; renderAvatarGrids(); };
         onbGrid.appendChild(div);
       });
     }
     const profGrid = document.getElementById('profAvatarGrid');
     if (profGrid) {
-      const currentAv = state.profile.avatar || '🌸';
+      const currentAv = state.profile.avatar?.startsWith('👱') ? '👱' : state.profile.avatar || '🌸';
       profGrid.innerHTML = '';
       AVATAR_OPTIONS.forEach(ico => {
         const div = document.createElement('div');
         div.className = 'avatar-pill' + (currentAv === ico ? ' active' : '');
         div.textContent = ico;
+        div.setAttribute('aria-label', 'Аватар ' + (AVATAR_OPTIONS.indexOf(ico)+1));
         div.onclick = () => { state.profile.avatar = ico; saveState(); renderAll(); };
         profGrid.appendChild(div);
       });
@@ -2588,7 +2591,7 @@ appStore.activeUserId = uid;
     document.documentElement.setAttribute('data-theme', themeName);
     document.body.setAttribute('data-theme', themeName);
     document.body.dataset.look = themeName === 'black' ? 'tech' : themeName === 'purple' ? 'life' : 'soft';
-    const colors = { peach:'#ba5732',coffee:'#88634b',pink: '#f8f5ef', rose: '#ec4899', black: '#09090b', blue: '#0284c7', purple: '#9333ea', green: '#16a34a' };
+    const colors = { peach:'#ba5732',coffee:'#88634b',pink: '#f8f5ef', rose: '#ec4899', black: '#181819', blue: '#0284c7', purple: '#9333ea', green: '#16a34a' };
     document.getElementById('metaThemeColor').setAttribute('content', colors[themeName] || '#ec4899');
     document.querySelectorAll('.theme-pill').forEach(p => {
       p.classList.toggle('active', p.getAttribute('data-t') === themeName);
@@ -3474,7 +3477,7 @@ let offSearchTimer = null;
   }
   async function syncSharedProducts(showAlert = false) {
     const badge = document.getElementById('cloudSyncBadge');
-    if (badge) badge.textContent = '☁️ Синхронизация...';
+    if (badge) badge.textContent = '☁ Синхронизация...';
     try {
       const res = await fetch(`${FIREBASE_DB_URL}/shared_products.json`);
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -3515,8 +3518,8 @@ invalidateProductsCache();
     const npPortionEl = document.getElementById('npPortion');
 
     if (prodToEdit) {
-      titleEl.textContent = '✏️ Редактировать продукт (на 100 г)';
-      btnSave.textContent = '☁️ Сохранить исправления и перевыгрузить';
+      titleEl.textContent = '✏ Редактировать продукт (на 100 г)';
+      btnSave.textContent = '☁ Сохранить исправления и перевыгрузить';
       document.getElementById('npName').value = prodToEdit.name || '';
       document.getElementById('npKcal').value = prodToEdit.kcal ?? '';
       document.getElementById('npP').value = prodToEdit.p ?? '';
@@ -3526,7 +3529,7 @@ invalidateProductsCache();
       btnDel.style.display = (prodToEdit.firebaseKey && !String(prodToEdit.firebaseKey).startsWith('local_')) ? 'block' : 'none';
     } else {
       titleEl.textContent = '🥗 Создать продукт (на 100 г)';
-      btnSave.textContent = '☁️ Сохранить и выгрузить в облако';
+      btnSave.textContent = '☁ Сохранить и выгрузить в облако';
       ['npName', 'npKcal', 'npP', 'npF', 'npC'].forEach(id => document.getElementById(id).value = '');
       if (npPortionEl) npPortionEl.value = '';
       btnDel.style.display = 'none';
@@ -3708,7 +3711,7 @@ let searchInputDebounceTimer = null;
         <span style="flex:1; padding-right:6px;">${prod.name}${sourceTag} <span style="color:var(--muted); font-size:0.7rem;">${prod.portionGrams ? `(${prod.portionGrams} г/порц.)` : ''}</span></span>
         <div class="row" style="gap:6px; flex-wrap:nowrap;">
           <span style="color:var(--muted); font-size:0.72rem; white-space:nowrap;">${prod.kcal} ккал/100г${portionInfo}</span>
-          <button class="btn-soft" style="padding:2px 6px; min-height:24px; font-size:0.7rem;" title="Редактировать продукт">✏️</button>
+          <button class="btn-soft" style="padding:2px 6px; min-height:24px; font-size:0.7rem;" title="Редактировать продукт">✏</button>
         </div>
       `;
       const editBtn = row.querySelector('button');
@@ -3940,7 +3943,7 @@ let searchInputDebounceTimer = null;
                 </div>
                 <div class="row" style="gap:5px; flex-wrap:nowrap;">
                   <strong style="color:var(--primary); white-space:nowrap;">${it.kcal} ккал</strong>
-                  <button class="btn-soft" style="padding:3px 7px; min-height:26px; font-size:0.7rem;" onclick="openEditLoggedFoodModal(${it.globalIdx})" title="Изменить вес или порцию">✏️</button>
+                  <button class="btn-soft" style="padding:3px 7px; min-height:26px; font-size:0.7rem;" onclick="openEditLoggedFoodModal(${it.globalIdx})" title="Изменить вес или порцию">✏</button>
                   <button class="btn-soft" style="padding:3px 7px; min-height:26px; font-size:0.7rem;" onclick="deleteFoodLogEntry(${it.globalIdx})">✕</button>
                 </div>
               </div>
@@ -4021,7 +4024,7 @@ function ensureUserCloudKey() {
         saveState();
         renderAll();
         if (showSuccessAlert) {
-          showAppAlert('Прогресс в облаке ☁️', `Все данные успешно выгружены!\n\nТвой ключ для восстановления: ${key}`);
+          showAppAlert('Прогресс в облаке ☁', `Все данные успешно выгружены!\n\nТвой ключ для восстановления: ${key}`);
         }
       } else {
         const errText = await res.text();
@@ -4254,10 +4257,10 @@ function ensureUserCloudKey() {
     if (workoutInterval) {
       clearInterval(workoutInterval);
       workoutInterval = null;
-      btn.textContent = '▶️ Продолжить';
+      btn.textContent = '▶ Продолжить';
       document.getElementById('timerStatusBadge').textContent = 'Пауза';
     } else {
-      btn.textContent = '⏸️ Пауза';
+      btn.textContent = '⏸ Пауза';
       document.getElementById('timerStatusBadge').textContent = 'Идет тренировка';
       workoutInterval = setInterval(() => {
         if (workoutSecondsLeft > 0) {
@@ -4276,7 +4279,7 @@ function ensureUserCloudKey() {
     if (workoutInterval) { clearInterval(workoutInterval); workoutInterval = null; }
     const preset = WORKOUT_PRESETS[activeWorkoutIdx] || WORKOUT_PRESETS[0];
     workoutSecondsLeft = preset.minutes * 60;
-    document.getElementById('btnStartTimer').textContent = '▶️ Старт';
+    document.getElementById('btnStartTimer').textContent = '▶ Старт';
     document.getElementById('timerStatusBadge').textContent = 'Готов';
     updateTimerDisplay();
   }
@@ -4619,13 +4622,14 @@ let isWeightHistoryOpen = false;
     if (!canvas) return;
 
     const isMale = state.profile.gender === 'male';
+    const dark = document.body.dataset.theme === 'black';
     const series = [
-      { key: 'chest', label: 'Грудь', color: '#3b82f6' },
-      { key: 'waist', label: 'Талия', color: '#ec4899' },
-      { key: 'hips', label: 'Бедра', color: '#10b981' }
+      { key: 'chest', label: 'Грудь', color: dark ? '#bcb0df' : '#735a91' },
+      { key: 'waist', label: 'Талия', color: dark ? '#f0b4a1' : '#903858' },
+      { key: 'hips', label: 'Бедра', color: dark ? '#90c7b2' : '#307565' }
     ];
     if (isMale) {
-      series.push({ key: 'arm', label: 'Рука', color: '#f59e0b' });
+      series.push({ key: 'arm', label: 'Рука', color: dark ? '#eac791' : '#88561a' });
     }
 
     if (legendEl) {
@@ -4669,7 +4673,7 @@ let isWeightHistoryOpen = false;
 
     ctx.strokeStyle = getCssVar('--chart-grid');
     ctx.lineWidth = 1;
-    ctx.font = '10px sans-serif';
+    ctx.font = '600 11px Manrope, sans-serif';
     ctx.fillStyle = getCssVar('--muted');
     for (let step = 0; step <= 4; step++) {
       const val = minY + (spanY * step) / 4;
@@ -4711,7 +4715,7 @@ let isWeightHistoryOpen = false;
     pts.forEach((p, idx) => {
       if (pts.length <= 6 || idx === 0 || idx === pts.length - 1 || idx % Math.ceil(pts.length / 5) === 0) {
         const x = pad.left + (pts.length === 1 ? plotW / 2 : (idx / (pts.length - 1)) * plotW);
-        ctx.fillText(p.date.slice(5), x, h - 7);
+        ctx.fillText(p.date.slice(5,10).split('-').reverse().join('.'), x, h - 7);
       }
     });
   }
@@ -4731,53 +4735,41 @@ let isWeightHistoryOpen = false;
     ctx.clearRect(0, 0, w, h);
 
     const primary = getCssVar('--primary');
-    const soft = getCssVar('--primary-soft');
     const success = getCssVar('--success');
     const grid = getCssVar('--chart-grid');
     const muted = getCssVar('--muted');
     const text = getCssVar('--text');
 
-    const startW = state.profile.startWeight;
     const goalW = state.profile.goalWeight;
-    const minY = Math.floor(Math.min(goalW, startW, ...state.history.map(x => x.weight)) - 3);
-    const maxY = Math.ceil(Math.max(goalW, startW, ...state.history.map(x => x.weight)) + 3);
-    const spanY = Math.max(5, maxY - minY);
-
-    const pad = { top: 18, right: 18, bottom: 24, left: 36 };
-    const plotW = w - pad.left - pad.right;
-    const plotH = h - pad.top - pad.bottom;
-
-    ctx.strokeStyle = grid;
-    ctx.lineWidth = 1;
-    ctx.font = '10px sans-serif';
-    ctx.fillStyle = muted;
-    for (let step = 0; step <= 4; step++) {
-      const val = minY + (spanY * step) / 4;
-      const y = pad.top + plotH - ((val - minY) / spanY) * plotH;
-      ctx.beginPath();
-      ctx.moveTo(pad.left, y);
-      ctx.lineTo(w - pad.right, y);
-      ctx.stroke();
-      ctx.fillText(Math.round(val), 4, y + 3);
-    }
-
-    ctx.strokeStyle = soft;
-    ctx.setLineDash([5, 5]);
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(pad.left, pad.top + plotH - ((startW - minY) / spanY) * plotH);
-    ctx.lineTo(w - pad.right, pad.top + plotH - ((goalW - minY) / spanY) * plotH);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
     const pts = historyP();
     if (!pts.length) {
-      ctx.clearRect(0,0,w,h);
       ctx.fillStyle = muted;
+      ctx.font = '13px Manrope, sans-serif';
+      canvas.setAttribute('aria-label','Нет измерений за этот период');
       ctx.fillText('Нет измерений за этот период', 20, 70);
       elP('movingAvgBadge').textContent = 'Нет данных';
       return;
     }
+    const weights = pts.map(p=>Number(p.weight));
+    const minY = Math.floor(Math.min(goalW, ...weights) - 0.5);
+    const maxY = Math.ceil(Math.max(goalW, ...weights) + 0.5);
+    const left=34, right=w-25, bottom=h-29;
+    const y = weight => bottom-(weight-minY)/(maxY-minY)*(bottom-20);
+    const x = i => left+(right-left)*(pts.length===1 ? 0.5 : i/(pts.length-1));
+    ctx.lineWidth=1;
+    ctx.font='600 11px Manrope, sans-serif';
+    ctx.fillStyle=muted;
+    ctx.strokeStyle=grid;
+    for(let i=0;i<=4;i++){
+      const v=minY+(maxY-minY)*i/4;
+      ctx.fillText(Number(v.toFixed(1)),0,y(v)+4);
+      ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();
+    }
+    ctx.strokeStyle=success;
+    ctx.setLineDash([4,5]);
+    ctx.beginPath();ctx.moveTo(left,y(goalW));ctx.lineTo(right,y(goalW));ctx.stroke();
+    ctx.setLineDash([]);
+    canvas.setAttribute('aria-label','Вес в кг. Цель '+goalW+'. Последний вес '+weights.at(-1));
     const movingAvg = pts.map((_, idx) => {
       const slice = pts.slice(Math.max(0, idx - 2), idx + 1);
       return slice.reduce((a, b) => a + b.weight, 0) / slice.length;
@@ -4785,26 +4777,23 @@ let isWeightHistoryOpen = false;
     const lastAvg = movingAvg[movingAvg.length - 1] || startW;
     document.getElementById('movingAvgBadge').textContent = `Средний: ${lastAvg.toFixed(1)} кг`;
 
-    ctx.strokeStyle = primary;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    pts.forEach((p, idx) => {
-      const x = pad.left + (pts.length === 1 ? 0 : (idx / Math.max(pts.length - 1, 1)) * (plotW * 0.78));
-      const y = pad.top + plotH - ((p.weight - minY) / spanY) * plotH;
-      if (idx === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-
-    pts.forEach((p, idx) => {
-      const x = pad.left + (pts.length === 1 ? 0 : (idx / Math.max(pts.length - 1, 1)) * (plotW * 0.78));
-      const y = pad.top + plotH - ((p.weight - minY) / spanY) * plotH;
-      ctx.fillStyle = primary;
-      ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = text;
-      if (idx % Math.ceil(pts.length / 6) === 0) ctx.fillText(p.weight.toFixed(1), x - 10, y - 8);
+    const line=new Path2D();
+    weights.forEach((v,i)=>i?line.lineTo(x(i),y(v)):line.moveTo(x(i),y(v)));
+    const area=new Path2D(line);
+    area.lineTo(x(pts.length-1),bottom);area.lineTo(x(0),bottom);area.closePath();
+    const shade=ctx.createLinearGradient(0,0,0,bottom);
+    shade.addColorStop(0,primary+'50');shade.addColorStop(1,primary+'02');
+    ctx.fillStyle=shade;ctx.fill(area);
+    ctx.strokeStyle=primary;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke(line);
+    ctx.textAlign='center';
+    const stride=Math.ceil((pts.length-1)/Math.max(1,Math.floor((right-left)/55)));
+    pts.forEach((p,i)=>{
+      const last=i===pts.length-1;
+      if(!last && (i%stride || x(pts.length-1)-x(i)<43))return;
+      ctx.beginPath();ctx.arc(x(i),y(p.weight),last?4:3,0,2*Math.PI);
+      ctx.fillStyle=last?primary:getCssVar('--card');ctx.fill();ctx.stroke();
+      ctx.fillStyle=text;ctx.fillText(Number(p.weight).toFixed(1),x(i),y(p.weight)-10);
+      ctx.fillStyle=muted;ctx.fillText(p.date.slice(5,10).split('-').reverse().join('.'),x(i),h-7);
     });
   }
 
@@ -4859,14 +4848,17 @@ let isWeightHistoryOpen = false;
       const cx = pad.left + (plotW / 7) * (idx + 0.5);
       const barH = (d.val / maxVal) * plotH;
       const y = pad.top + plotH - barH;
-      ctx.fillStyle = d.val >= goal ? success : primary;
+      const ink = d.val >= goal ? success : primary;
+      const paint=ctx.createLinearGradient(0,y,0,y+Math.max(1,barH));
+      paint.addColorStop(0,ink);paint.addColorStop(1,ink+'88');
+      ctx.fillStyle=paint;
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(cx - barW / 2, y, barW, barH, 6);
       else ctx.rect(cx - barW / 2, y, barW, barH);
       ctx.fill();
 
       ctx.fillStyle = muted;
-      ctx.font = '10px sans-serif';
+      ctx.font = '600 11px Manrope, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(d.label, cx, h - 8);
       if (d.val > 0) ctx.fillText(d.val, cx, y - 4);
@@ -5334,7 +5326,7 @@ function scaleMealObj(m, scale) {
     saveState();
     closeCustomRecipeModal();
     renderAll();
-    showAppAlert('Успешно', 'Блюдо добавлено в базу и в избранное ❤️!');
+    showAppAlert('Успешно', 'Блюдо добавлено в базу и в избранное ❤!');
   }
 
   function renderMenuAndShopping() {
@@ -5345,26 +5337,27 @@ function scaleMealObj(m, scale) {
     state.currentMenu.forEach((dayObj, dIdx) => {
       const card = document.createElement('div');
       card.className = 'card';
-      let html = `<div class="card-title"><span>🍽️ ${dayObj.day}</span><span class="badge">${dayObj.totalKcal} ккал</span></div>`;
+      let html = `<div class="card-title"><span>🍽 ${dayObj.day}</span><span class="badge">${dayObj.totalKcal} ккал</span></div>`;
       dayObj.items.forEach((meal, mIdx) => {
         const recId = `rec-${dIdx}-${mIdx}`;
         const isFav = (state.favoriteIds || []).includes(meal.id);
         meal.ingredients.forEach(ing => shopSet.add(ing));
         html += `
           <div class="meal-card">
+            ${dishPhoto(meal.id)}
             <div class="meal-header">
-              <span>${meal.type}: ${meal.name}</span>
+              <span><small>${meal.type}</small>${meal.name.replace('Вкусняшка 20%: ', '')}</span>
               <span class="meal-kcal">${meal.kcal} ккал</span>
             </div>
-<div class="meal-desc">⚖️ Выход блюда: <strong>~${meal.readyGrams || calcDishCookedGrams(meal.ingredients)} г</strong> • Б: ${meal.p}г • Ж: ${meal.f}г • У: ${meal.c}г</div>
+<div class="meal-desc">Выход <strong>~${meal.readyGrams || calcDishCookedGrams(meal.ingredients)} г</strong> • Б: ${meal.p}г • Ж: ${meal.f}г • У: ${meal.c}г</div>
             <div class="row">
-              <button class="btn-soft" style="background:var(--primary); color:#fff; border:none;" onclick="eatMealFromMenu(${dIdx}, ${mIdx})">✅ Добавить (+${meal.kcal})</button>
+              <button class="btn-soft" style="background:var(--primary); color:#fff; border:none;" onclick="eatMealFromMenu(${dIdx}, ${mIdx})">＋ В дневник</button>
               <button class="btn-soft" onclick="document.getElementById('${recId}').classList.toggle('open')">📖 Рецепт</button>
               <button class="btn-soft" onclick="swapSingleMeal(${dIdx}, ${mIdx})">🔄 Заменить</button>
-              <button class="btn-soft" onclick="toggleFavoriteMeal('${meal.id}')">${isFav ? '❤️' : '🤍'}</button>
+              <button class="btn-soft" aria-label="Избранное" aria-pressed="${isFav}" onclick="toggleFavoriteMeal('${meal.id}')">${isFav ? '❤' : '🤍'}</button>
             </div>
             <div class="meal-recipe" id="${recId}">
-              <strong>⚖️ Выход готового блюда:</strong> ~${meal.readyGrams || calcDishCookedGrams(meal.ingredients)} г.<br/>
+              <strong>⚖ Выход готового блюда:</strong> ~${meal.readyGrams || calcDishCookedGrams(meal.ingredients)} г.<br/>
               <strong>Ингредиенты:</strong> ${meal.ingredients.join(', ')}.<br/>
               <strong>Приготовление:</strong> ${meal.steps}
             </div>
@@ -5510,7 +5503,7 @@ function renderSportAndEnergyBalance(sumEatenKcal) {
   }
   if (netLbl) {
     if (p.goalType === 'gain') {
-      netLbl.textContent = netBalance >= 0 ? '⚖️ Профицит' : '⚖️ Дефицит';
+      netLbl.textContent = netBalance >= 0 ? '⚖ Профицит' : '⚖ Дефицит';
     } else {
       netLbl.textContent = netBalance <= 0 ? 'Дефицит' : 'Профицит';
     }
@@ -6091,7 +6084,7 @@ list.innerHTML = favs.map((f, i) => `
     }
   }
 
-</script><script src="mobile.js?v=wine1"></script><script>
+</script><script src="mobile.js?v=atelier2"></script><script>
   mountP();
   setupExtrasP();
   renderAll();
